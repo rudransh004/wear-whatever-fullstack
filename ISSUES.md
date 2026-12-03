@@ -57,9 +57,9 @@ Fix one at a time, top to bottom. Tick `[x]` when done.
 - [ ] **H6. The cart is emptied before payment** 📖
   If the customer cancels at PayU, their cart and coupon are gone.
   `src/app/checkout/page.tsx:76`
-- [ ] **H7. The navbar renders twice** ✅
+- [x] **H7. The navbar renders twice** ✅. *Fixed: removed the per-page `<Navbar />` from 9 pages.*
   Nine pages add their own `<Navbar />` on top of the one in the layout.
-- [ ] **H8. The theme is broken in light mode** ✅
+- [x] **H8. The theme is broken in light mode** ✅. *Fixed: full dark/light theme system (tokens in `globals.css`, next-themes, `ThemeToggle`); dark is the default.*
   On a light-mode device the navbar turns white on the black site. The theme toggle does nothing, because `ThemeProvider` is imported but never used.
   `src/app/layout.tsx:14`, `globals.css:10,26`
 - [ ] **H9. Brand fonts are blocked** ✅

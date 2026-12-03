@@ -86,7 +86,7 @@ export default function HeroSlider() {
 
   return (
     <div 
-      className="relative w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-7rem)] bg-[#0a0a0a] overflow-hidden select-none font-sans"
+      className="dark relative w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-7rem)] bg-background overflow-hidden select-none font-sans"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -104,30 +104,30 @@ export default function HeroSlider() {
               <img src={slide.mobileImg} alt={slide.badge} className="w-full h-full object-cover object-center filter brightness-[0.6]" />
             </picture>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/30 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-void/30 to-transparent z-10" />
 
             <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-end pb-16 md:pb-24">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 mb-4">
-                  <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-zinc-300">{slide.badge}</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-foreground/5 border border-foreground/10 mb-4">
+                  <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-ink-300">{slide.badge}</span>
                 </div>
 
                 {slide.isMasterBrandSlide ? (
                   <div className="flex flex-col gap-0 my-1">
-                    <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] font-black tracking-tighter uppercase text-white drop-shadow-xl leading-[0.8]">WEAR</h1>
+                    <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] font-black tracking-tighter uppercase text-foreground drop-shadow-xl leading-[0.8]">WEAR</h1>
                     <div className="mt-[-8px]"><HoverTitle /></div>
                   </div>
                 ) : (
-                  <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase text-white leading-[0.9] drop-shadow-xl my-2">{slide.headline}</h2>
+                  <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase text-foreground leading-[0.9] drop-shadow-xl my-2">{slide.headline}</h2>
                 )}
 
-                <p className="mt-6 text-zinc-400 font-mono text-sm max-w-md leading-relaxed">{slide.subtext}</p>
+                <p className="mt-6 text-ink-400 font-mono text-sm max-w-md leading-relaxed">{slide.subtext}</p>
 
                 <div className="flex flex-wrap items-center gap-4 mt-8">
-                  <Link href={slide.cta1Link} className="px-8 py-4 bg-[#f0c808] hover:bg-white text-black font-mono text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                  <Link href={slide.cta1Link} className="px-8 py-4 bg-accent hover:bg-foreground text-black font-mono text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 fill-black" /> {slide.cta1Text}
                   </Link>
-                  <Link href={slide.cta2Link} className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 font-mono text-xs font-bold uppercase tracking-widest backdrop-blur-md transition-all active:scale-95">
+                  <Link href={slide.cta2Link} className="px-8 py-4 bg-foreground/5 hover:bg-foreground/10 text-foreground border border-foreground/20 font-mono text-xs font-bold uppercase tracking-widest backdrop-blur-md transition-all active:scale-95">
                     {slide.cta2Text}
                   </Link>
                 </div>
@@ -139,15 +139,15 @@ export default function HeroSlider() {
 
       <div className="absolute bottom-6 left-6 z-30 flex items-center gap-2">
         {slides.map((_, idx) => (
-          <button key={idx} onClick={() => setCurrentSlide(idx)} className={`h-1.5 transition-all duration-300 rounded-full ${currentSlide === idx ? 'w-10 bg-[#f0c808]' : 'w-4 bg-white/20'}`} />
+          <button key={idx} onClick={() => setCurrentSlide(idx)} className={`h-1.5 transition-all duration-300 rounded-full ${currentSlide === idx ? 'w-10 bg-accent' : 'w-4 bg-foreground/20'}`} />
         ))}
       </div>
 
       <div className="absolute bottom-6 right-6 z-30 flex items-center gap-2">
-        <button onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)} className="w-10 h-10 bg-black/40 hover:bg-[#f0c808] hover:text-black text-white border border-white/10 flex items-center justify-center transition-all">
+        <button onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)} className="w-10 h-10 bg-void/40 hover:bg-accent hover:text-black text-foreground border border-foreground/10 flex items-center justify-center transition-all">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)} className="w-10 h-10 bg-black/40 hover:bg-[#f0c808] hover:text-black text-white border border-white/10 flex items-center justify-center transition-all">
+        <button onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)} className="w-10 h-10 bg-void/40 hover:bg-accent hover:text-black text-foreground border border-foreground/10 flex items-center justify-center transition-all">
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>

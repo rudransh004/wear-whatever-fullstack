@@ -198,7 +198,7 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
   const activeImages = galleryData[activeIndex] || galleryData[0];
 
   return (
-    <div ref={wrapperRef} className="relative w-full h-[100vh] overflow-hidden flex items-center bg-[#020202] z-[40]" style={{ perspective: "2000px" }}>
+    <div ref={wrapperRef} className="dark relative w-full h-[100vh] overflow-hidden flex items-center bg-void text-foreground z-[40]" style={{ perspective: "2000px" }}>
       
       {/* ========================================================= */}
       {/* 🎬 DYNAMIC STUDIO BACKGROUND ELEMENTS                       */}
@@ -322,7 +322,7 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
                 className="card-inner w-full h-full relative"
                 style={{ transform: `scale(0.85) translateY(40px) rotate(${idx % 2 === 0 ? 12 : -12}deg)` }}
               >
-                <div className="absolute inset-0 bg-zinc-900 border-2 border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden flex items-center justify-center">
+                <div className="absolute inset-0 bg-ink-900 border-2 border-foreground/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden flex items-center justify-center">
                   <img src={img} alt={`Lookbook ${idx}`} className="object-cover w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
               </div>

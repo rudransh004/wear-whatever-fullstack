@@ -96,30 +96,30 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#020202] pt-32 pb-20 px-6">
+    <main className="min-h-screen bg-void pt-32 pb-20 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
         
         {/* Shipping Form */}
         <div className="space-y-8">
-          <h1 className="text-4xl font-black uppercase italic text-white tracking-tighter">
-            Shipping <span className="text-zinc-700">Information</span>
+          <h1 className="text-4xl font-black uppercase italic text-foreground tracking-tighter">
+            Shipping <span className="text-ink-700">Information</span>
           </h1>
           
           <form onSubmit={handleSubmit} className="space-y-4">
-            <input name="name" required placeholder="FULL NAME" className="w-full bg-zinc-950 border border-white/10 p-4 text-white font-mono focus:border-[#f0c808] outline-none transition-all uppercase" />
-            <input name="email" type="email" required placeholder="EMAIL ADDRESS" className="w-full bg-zinc-950 border border-white/10 p-4 text-white font-mono focus:border-[#f0c808] outline-none transition-all uppercase" />
-            <input name="phone" type="tel" required minLength={10} maxLength={10} placeholder="PHONE NUMBER (10 DIGITS)" className="w-full bg-zinc-950 border border-white/10 p-4 text-white font-mono focus:border-[#f0c808] outline-none transition-all uppercase" />
-            <textarea name="address" required placeholder="COMPLETE SHIPPING ADDRESS" className="w-full bg-zinc-950 border border-white/10 p-4 text-white font-mono focus:border-[#f0c808] outline-none transition-all h-32 uppercase" />
+            <input name="name" required placeholder="FULL NAME" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
+            <input name="email" type="email" required placeholder="EMAIL ADDRESS" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
+            <input name="phone" type="tel" required minLength={10} maxLength={10} placeholder="PHONE NUMBER (10 DIGITS)" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
+            <textarea name="address" required placeholder="COMPLETE SHIPPING ADDRESS" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all h-32 uppercase" />
             
-            <button type="submit" disabled={loading || items.length === 0} className="w-full bg-[#f0c808] text-black py-5 font-black uppercase tracking-widest hover:bg-white transition-all disabled:opacity-50 mt-4">
+            <button type="submit" disabled={loading || items.length === 0} className="w-full bg-accent text-black py-5 font-black uppercase tracking-widest hover:bg-foreground transition-all disabled:opacity-50 mt-4">
               {loading ? "INITIALIZING SECURE GATEWAY..." : `PAY SECURELY ₹${finalTotal}`}
             </button>
           </form>
         </div>
 
         {/* Order Summary */}
-        <div className="bg-zinc-950 border border-white/5 p-8 h-fit lg:sticky lg:top-32">
-          <h2 className="text-xl font-bold text-white mb-8 uppercase tracking-widest border-b border-white/10 pb-4">
+        <div className="bg-ink-950 border border-foreground/5 p-8 h-fit lg:sticky lg:top-32">
+          <h2 className="text-xl font-bold text-foreground mb-8 uppercase tracking-widest border-b border-foreground/10 pb-4">
             Bag Summary
           </h2>
           
@@ -127,25 +127,25 @@ export default function CheckoutPage() {
             {items.map((item) => (
               <div key={item.cartItemId || item.id} className="flex justify-between items-center">
                 <div className="flex gap-4 items-center">
-                  <div className="relative h-16 w-12 bg-zinc-900 border border-white/5 overflow-hidden">
+                  <div className="relative h-16 w-12 bg-ink-900 border border-foreground/5 overflow-hidden">
                     <Image src={item.image || "/blank-image.png"} alt={item.name} fill className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-white text-xs font-bold uppercase leading-tight max-w-[150px] truncate">{item.name}</p>
-                    <p className="text-zinc-500 font-mono text-[10px] mt-1">SIZE: {item.size || 'M'} | QTY: {item.quantity}</p>
+                    <p className="text-foreground text-xs font-bold uppercase leading-tight max-w-[150px] truncate">{item.name}</p>
+                    <p className="text-ink-500 font-mono text-[10px] mt-1">SIZE: {item.size || 'M'} | QTY: {item.quantity}</p>
                   </div>
                 </div>
-                <span className="text-white font-mono text-sm">₹{item.price * item.quantity}</span>
+                <span className="text-foreground font-mono text-sm">₹{item.price * item.quantity}</span>
               </div>
             ))}
           </div>
 
-          <div className="space-y-3 font-mono text-xs border-t border-white/10 pt-6">
-            <div className="flex justify-between text-zinc-400">
+          <div className="space-y-3 font-mono text-xs border-t border-foreground/10 pt-6">
+            <div className="flex justify-between text-ink-400">
               <span>Subtotal (GST Included)</span>
               <span>₹{subtotal}</span>
             </div>
-            <div className="flex justify-between text-zinc-400">
+            <div className="flex justify-between text-ink-400">
               <span>Delivery Fee</span>
               <span>{deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</span>
             </div>
@@ -157,9 +157,9 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="flex justify-between items-end border-t border-white/10 pt-6 mt-4">
-            <span className="text-zinc-500 font-mono uppercase text-[10px] tracking-widest">Final Total</span>
-            <span className="text-4xl font-mono text-white tracking-tighter">₹{finalTotal}</span>
+          <div className="flex justify-between items-end border-t border-foreground/10 pt-6 mt-4">
+            <span className="text-ink-500 font-mono uppercase text-[10px] tracking-widest">Final Total</span>
+            <span className="text-4xl font-mono text-foreground tracking-tighter">₹{finalTotal}</span>
           </div>
         </div>
 

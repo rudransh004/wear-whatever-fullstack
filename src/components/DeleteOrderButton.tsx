@@ -13,7 +13,7 @@ export default function DeleteOrderButton({ orderId }: { orderId: string }) {
   return (
     <button 
       onClick={handleDelete}
-      className="text-[10px] text-zinc-600 hover:text-red-500 uppercase font-black tracking-tighter transition-colors"
+      className="text-[10px] text-ink-600 hover:text-red-500 uppercase font-black tracking-tighter transition-colors"
     >
       Delete
     </button>

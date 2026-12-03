@@ -17,15 +17,15 @@ export default function WishlistGrid({ initialProducts }: { initialProducts: any
   // Show empty state if everything is removed
   if (visibleProducts.length === 0) {
     return (
-      <div className="py-24 text-center flex flex-col items-center justify-center bg-zinc-950/50 border border-white/5 backdrop-blur-md">
-        <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-6 border border-white/10">
-          <HeartCrack className="w-8 h-8 text-zinc-600" />
+      <div className="py-24 text-center flex flex-col items-center justify-center bg-ink-950/50 border border-foreground/5 backdrop-blur-md">
+        <div className="w-16 h-16 bg-foreground/5 rounded-full flex items-center justify-center mb-6 border border-foreground/10">
+          <HeartCrack className="w-8 h-8 text-ink-600" />
         </div>
-        <h3 className="text-2xl font-black text-white uppercase tracking-widest mb-3">Archive Empty</h3>
-        <p className="text-zinc-500 font-mono text-xs uppercase mb-8 max-w-sm mx-auto leading-relaxed">
+        <h3 className="text-2xl font-black text-foreground uppercase tracking-widest mb-3">Archive Empty</h3>
+        <p className="text-ink-500 font-mono text-xs uppercase mb-8 max-w-sm mx-auto leading-relaxed">
           You have not saved any assets yet. Explore the current drop to curate your collection.
         </p>
-        <Link href="/#shop" className="group flex items-center justify-center gap-2 bg-[#f0c808] text-black px-8 py-4 font-mono text-xs font-black uppercase tracking-widest hover:bg-white transition-all shadow-[0_0_20px_rgba(240,200,8,0.1)]">
+        <Link href="/#shop" className="group flex items-center justify-center gap-2 bg-accent text-black px-8 py-4 font-mono text-xs font-black uppercase tracking-widest hover:bg-foreground transition-all shadow-[0_0_20px_rgba(240,200,8,0.1)]">
           <Sparkles className="w-4 h-4" /> Explore Catalog
         </Link>
       </div>

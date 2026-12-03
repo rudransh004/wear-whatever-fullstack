@@ -12,7 +12,7 @@ export default function AnimatedSubtitle() {
   ];
 
   return (
-    <p className="text-[10px] md:text-xs text-[#f0c808] font-mono uppercase tracking-[0.4em] cursor-default">
+    <p className="text-[10px] md:text-xs text-accent-ink font-mono uppercase tracking-[0.4em] cursor-default">
       {text.split("").map((char, index) => {
         if (char === " ") return <span key={index}>&nbsp;</span>;
         const colorConfig = colors[index % colors.length];

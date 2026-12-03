@@ -25,7 +25,7 @@ export default function InteractiveHero() {
 
   return (
     // Added the id="interactive-hero" so the handler can find this exact container
-    <div id="interactive-hero" className="w-full relative z-20 bg-[#0a0a0a]">
+    <div id="interactive-hero" className="w-full relative z-20 bg-background">
       <HeroGallery activeIndex={activeIndex} setActiveIndex={handleCategoryChange} />
     </div>
   );

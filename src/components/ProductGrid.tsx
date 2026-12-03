@@ -41,10 +41,10 @@ export default function ProductGrid({ initialProducts }: { initialProducts: any[
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-center py-24 border border-white/5 bg-zinc-950/50 backdrop-blur-md"
+          className="text-center py-24 border border-foreground/5 bg-ink-950/50 backdrop-blur-md"
         >
-          <p className="text-zinc-500 font-mono uppercase tracking-widest text-xs">
-            Zero assets found in <span className="text-white">[{selectedCategory}]</span> matching <span className="text-[#f0c808]">"{searchQuery}"</span>
+          <p className="text-ink-500 font-mono uppercase tracking-widest text-xs">
+            Zero assets found in <span className="text-foreground">[{selectedCategory}]</span> matching <span className="text-accent-ink">"{searchQuery}"</span>
           </p>
         </motion.div>
       )}

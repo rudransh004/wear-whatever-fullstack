@@ -37,11 +37,11 @@ export default function WishlistButton({ productId }: { productId: string }) {
   return (
     <button 
       onClick={handleToggle}
-      className="p-2 border border-white/10 bg-black/40 text-white hover:border-[#f0c808] transition-colors duration-300 z-50 relative group"
+      className="p-2 border border-foreground/10 bg-void/40 text-foreground hover:border-accent-ink transition-colors duration-300 z-50 relative group"
     >
       <Heart 
         size={18} 
-        className={`transition-all duration-300 ${isWishlisted ? "fill-[#f0c808] text-[#f0c808]" : "text-white group-hover:scale-110"}`} 
+        className={`transition-all duration-300 ${isWishlisted ? "fill-accent text-accent-ink" : "text-foreground group-hover:scale-110"}`} 
       />
     </button>
   );

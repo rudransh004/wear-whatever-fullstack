@@ -18,7 +18,7 @@ export default function PDPGallery({ images, productName }: { images: string[], 
           <button 
             key={idx}
             onClick={() => setActiveIndex(idx)}
-            className={`relative w-20 h-24 md:w-full md:h-32 shrink-0 border-2 overflow-hidden transition-all duration-300 ${activeIndex === idx ? 'border-[#f0c808] opacity-100' : 'border-white/10 opacity-50 hover:opacity-80 hover:border-white/30'}`}
+            className={`relative w-20 h-24 md:w-full md:h-32 shrink-0 border-2 overflow-hidden transition-all duration-300 ${activeIndex === idx ? 'border-accent-ink opacity-100' : 'border-foreground/10 opacity-50 hover:opacity-80 hover:border-foreground/30'}`}
           >
             <Image
               src={img}
@@ -28,14 +28,14 @@ export default function PDPGallery({ images, productName }: { images: string[], 
               className="object-cover"
             />
             {activeIndex === idx && (
-              <motion.div layoutId="active-thumb" className="absolute inset-0 bg-[#f0c808]/10 pointer-events-none" />
+              <motion.div layoutId="active-thumb" className="absolute inset-0 bg-accent/10 pointer-events-none" />
             )}
           </button>
         ))}
       </div>
 
       {/* MAIN IMAGE DISPLAY */}
-      <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-[80vh] bg-zinc-900 border border-white/10 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] group">
+      <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-[80vh] bg-ink-900 border border-foreground/10 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] group">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeIndex}

@@ -18,7 +18,7 @@ export default function StatusUpdateButton({ orderId, currentStatus }: { orderId
     <button
       onClick={handleUpdate}
       disabled={loading}
-      className="text-[10px] font-black uppercase border border-purple-500/50 px-2 py-1 text-purple-400 hover:bg-purple-500 hover:text-white transition-all disabled:opacity-50"
+      className="text-[10px] font-black uppercase border border-purple-500/50 px-2 py-1 text-purple-700 dark:text-purple-400 hover:bg-purple-500 hover:text-white transition-all disabled:opacity-50"
     >
       {loading ? "..." : `MARK AS ${currentStatus === "Processing" ? "SHIPPED" : "DELIVERED"}`}
     </button>
