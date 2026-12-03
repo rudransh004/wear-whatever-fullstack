@@ -29,9 +29,19 @@ export default async function AccountPage() {
     orderBy: { createdAt: 'desc' }
   });
 
+  // OrderItem has no image column: look up each item's product thumbnail in one query
+  const productIds = [...new Set(userOrders.flatMap(order => order.items.map(item => item.productId)))];
+  const productImages = new Map(
+    (productIds.length
+      ? await prisma.product.findMany({ where: { id: { in: productIds } }, select: { id: true, images: true } })
+      : []
+    ).map(p => [p.id, p.images[0] ?? null])
+  );
+
   // Strict Server-Side Formatting to prevent Date Hydration fractures
   const formattedOrders = userOrders.map(order => ({
     ...order,
+    items: order.items.map(item => ({ ...item, image: productImages.get(item.productId) ?? null })),
     displayDate: new Intl.DateTimeFormat('en-IN', {
       day: 'numeric',
       month: 'short',

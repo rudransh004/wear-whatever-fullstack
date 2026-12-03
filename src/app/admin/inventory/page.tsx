@@ -33,13 +33,18 @@ export default async function AdminInventoryPage() {
               <tr key={product.id} className="hover:bg-foreground/[0.03]">
                 <td className="p-4">
                   <div className="w-10 h-12 bg-ink-900 border border-foreground/10 overflow-hidden relative">
-                    <Image
-                      src={product.images[0]}
-                      alt={product.name}
-                      fill
-                      sizes="40px"
-                      className="object-cover opacity-80"
-                    />
+                    {/* Guard: next/image throws on an empty src, which crashed the whole page */}
+                    {product.images[0] ? (
+                      <Image
+                        src={product.images[0]}
+                        alt={product.name}
+                        fill
+                        sizes="40px"
+                        className="object-cover opacity-80"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center text-ink-600 font-mono text-[8px] uppercase">No img</div>
+                    )}
                   </div>
                 </td>
                 <td className="p-4 text-foreground uppercase text-xs font-bold">{product.name}</td>

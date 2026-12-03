@@ -24,7 +24,7 @@ export default async function AdminCouponsPage() {
           <form action={createCoupon} className="space-y-4 font-mono text-xs">
             <div className="flex flex-col gap-2">
               <label className="text-ink-500 uppercase">Coupon Code</label>
-              <input type="text" name="code" required placeholder="e.g. WELCOME10" className="bg-void border border-foreground/10 p-3 text-foreground uppercase outline-none focus:border-accent-ink" />
+              <input type="text" name="code" required maxLength={32} pattern="[A-Za-z0-9_-]+" title="Letters, numbers, - and _ only" placeholder="e.g. WELCOME10" className="bg-void border border-foreground/10 p-3 text-foreground uppercase outline-none focus:border-accent-ink" />
             </div>
             
             <div className="flex flex-col gap-2">
@@ -37,12 +37,12 @@ export default async function AdminCouponsPage() {
 
             <div className="flex flex-col gap-2">
               <label className="text-ink-500 uppercase">Discount Value</label>
-              <input type="number" name="discountValue" required min="1" placeholder="10" className="bg-void border border-foreground/10 p-3 text-foreground outline-none focus:border-accent-ink" />
+              <input type="number" name="discountValue" required min="1" step="1" placeholder="10" className="bg-void border border-foreground/10 p-3 text-foreground outline-none focus:border-accent-ink" />
             </div>
 
             <div className="flex flex-col gap-2">
               <label className="text-ink-500 uppercase">Minimum Cart Value (₹)</label>
-              <input type="number" name="minCartValue" defaultValue="0" min="0" className="bg-void border border-foreground/10 p-3 text-foreground outline-none focus:border-accent-ink" />
+              <input type="number" name="minCartValue" defaultValue="0" min="0" step="1" className="bg-void border border-foreground/10 p-3 text-foreground outline-none focus:border-accent-ink" />
             </div>
 
             <button type="submit" className="w-full bg-accent text-black py-4 font-bold uppercase tracking-widest hover:bg-foreground hover:text-void transition-colors mt-4">

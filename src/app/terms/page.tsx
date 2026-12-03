@@ -13,7 +13,7 @@ export default function TermsOfServicePage() {
             Terms of <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.8)]">Service</span>
           </h1>
           <div className="flex gap-4 items-center font-mono text-[10px] uppercase tracking-widest text-ink-500">
-            <span>Effective Date: {new Date().toLocaleDateString()}</span>
+            <span>Effective Date: 13 June 2026</span>
             <span className="w-1 h-1 rounded-full bg-ink-500"></span>
             <span>WearWhatever.in</span>
           </div>

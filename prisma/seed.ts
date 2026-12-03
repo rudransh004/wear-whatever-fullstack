@@ -9,6 +9,17 @@ const adapter = new PrismaPg(pool)
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
+  // SAFETY: this seed deletes ALL products first, which cascades to every wishlist entry and review
+  // and orphans past order items. .env points at the production database, so require an explicit
+  // opt-in: ALLOW_DESTRUCTIVE_SEED=yes npx prisma db seed
+  if (process.env.ALLOW_DESTRUCTIVE_SEED !== 'yes') {
+    console.error(
+      'Refusing to seed: this deletes ALL products (and their wishlists/reviews).\n' +
+      'If this is a disposable database, re-run with ALLOW_DESTRUCTIVE_SEED=yes.'
+    )
+    process.exit(1)
+  }
+
   console.log('Start seeding all WearWhatever products...')
 
   // Cleanup existing data to prevent duplicates
