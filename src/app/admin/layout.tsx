@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { isAdmin } from "../../lib/admin-auth";
 import { LayoutDashboard, ShoppingCart, Package, Users, LogOut, Mail, Tag } from "lucide-react";
 
 
@@ -9,10 +9,7 @@ export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const cookieStore = await cookies();
-  const isAdmin = cookieStore.get('admin_session');
-
-  if (!isAdmin || isAdmin.value !== 'verified') {
+  if (!(await isAdmin())) {
     redirect('/admin-login');
   }
 

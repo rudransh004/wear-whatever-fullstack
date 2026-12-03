@@ -1,31 +1,32 @@
 'use server'
 
 import { cookies } from 'next/headers'
+import { ADMIN_COOKIE, ADMIN_SESSION_SECONDS, configuredPasscode, createAdminToken } from '../../lib/admin-auth'
+import { safeEqual } from '../../lib/security'
 
 export async function verifyAdminPasscode(formData: FormData) {
   try {
-    const rawInput = formData.get('passcode') as string
-    const rawEnv = process.env.ADMIN_PASSCODE
+    const rawInput = formData.get('passcode')
+    const passcode = configuredPasscode()
 
-    if (!rawEnv) {
+    if (!passcode) {
       console.error("CRITICAL CONFIG FAULT: 'ADMIN_PASSCODE' is unbound in cloud environment.")
       return { success: false, error: "Server Configuration Fault: Clearance Key Unbound" }
     }
 
-    // Sanitize both strings: remove accidental quotes, whitespace, and invisible line breaks
-    const cleanInput = rawInput.replace(/['"]/g, '').trim()
-    const cleanEnv = rawEnv.replace(/['"]/g, '').trim()
+    // Sanitize input the same way as the configured value: remove accidental quotes and whitespace
+    const cleanInput = typeof rawInput === 'string' ? rawInput.replace(/['"]/g, '').trim() : ''
 
-    if (cleanInput === cleanEnv) {
+    if (safeEqual(cleanInput, passcode, 'utf8')) {
       const cookieStore = await cookies()
-      
-      // Injecting explicit domain path and lax security to survive cloud routing
-      cookieStore.set('admin_session', 'verified', {
+
+      // Signed, expiring session token (see lib/admin-auth.ts); not guessable or forgeable
+      cookieStore.set(ADMIN_COOKIE, createAdminToken(passcode), {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        maxAge: 60 * 60 * 24 // 24 hours
+        maxAge: ADMIN_SESSION_SECONDS
       })
 
       return { success: true }
@@ -40,6 +41,6 @@ export async function verifyAdminPasscode(formData: FormData) {
 
 export async function terminateAdminSession() {
   const cookieStore = await cookies()
-  cookieStore.delete('admin_session')
+  cookieStore.delete(ADMIN_COOKIE)
   return { success: true }
 }

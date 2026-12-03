@@ -3,6 +3,7 @@
 import { prisma } from "../lib/prisma";
 import { revalidatePath } from "next/cache";
 import { createClient } from "../utils/supabase/server";
+import { requireAdmin } from "./admin-auth";
 
 /**
  * Fetches a single order by its ID for the tracking page.
@@ -30,6 +31,7 @@ export async function getOrderById(orderId: string) {
  * Triggers a revalidation of the admin dashboard.
  */
 export async function updateOrderStatus(orderId: string, newStatus: string) {
+  await requireAdmin();
   try {
     await prisma.order.update({
       where: { id: orderId },
@@ -50,6 +52,7 @@ export async function updateOrderStatus(orderId: string, newStatus: string) {
  * Uses a manual sequence to handle foreign key constraints.
  */
 export async function deleteOrder(orderId: string) {
+  await requireAdmin();
   try {
     // 1. Delete associated OrderItems first to avoid foreign key errors
     await prisma.orderItem.deleteMany({

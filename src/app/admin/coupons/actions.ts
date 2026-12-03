@@ -2,8 +2,10 @@
 
 import { prisma } from "../../../lib/prisma";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "../../../lib/admin-auth";
 
 export async function createCoupon(formData: FormData): Promise<void> {
+  await requireAdmin();
   const code = formData.get("code") as string;
   const discountType = formData.get("discountType") as string;
   const discountValue = parseFloat(formData.get("discountValue") as string);
@@ -32,6 +34,7 @@ export async function createCoupon(formData: FormData): Promise<void> {
 }
 
 export async function deleteCoupon(id: string): Promise<void> {
+  await requireAdmin();
   try {
     await prisma.coupon.delete({ where: { id } });
     revalidatePath("/admin/coupons");
@@ -41,6 +44,7 @@ export async function deleteCoupon(id: string): Promise<void> {
 }
 
 export async function toggleCouponStatus(id: string, currentStatus: boolean): Promise<void> {
+  await requireAdmin();
   try {
     await prisma.coupon.update({
       where: { id },
