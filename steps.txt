@@ -1,11 +1,15 @@
-npm run dev
+Local development
+-----------------
+npm install
+npx next dev -p 3050          (port 3050: other local services use 3000-3031)
+npx next dev -H 0.0.0.0       (expose on the local network)
 npx prisma studio
-npx prisma db push
-npx prisma db seed
 
-npx next dev -H 0.0.0.0
-http://localhost:3000/admin?pass=wearwhatever2026
+Admin panel: http://localhost:3050/admin-login  (passcode = ADMIN_PASSCODE in .env; never commit it)
 
+Database (CAUTION: .env points at the production Supabase database)
+npx prisma db push            (applies schema.prisma changes to the database)
+npx prisma db seed            (WARNING: deletes ALL products first, wiping wishlists and reviews)
 
-python main.py --fp32-vae --enable-cors-header
+AI Studio (local ComfyUI)
 python main.py --fp32-vae --enable-cors-header

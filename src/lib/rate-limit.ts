@@ -1,3 +1,11 @@
+import { headers } from "next/headers";
+
+/** Best-effort client IP for rate-limit keys (Vercel / proxies set x-forwarded-for). */
+export async function clientIp() {
+  const h = await headers();
+  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+}
+
 type Entry = { count: number; resetAt: number; inFlight: number };
 const entries = new Map<string, Entry>();
 

@@ -26,7 +26,7 @@ export default function ContactPage() {
     if (result.success) {
       setIsSubmitted(true);
     } else {
-      alert("Transmission failed. Please check your connection or email us directly.");
+      alert(result.error || "Transmission failed. Please check your connection or email us directly.");
     }
   };
 

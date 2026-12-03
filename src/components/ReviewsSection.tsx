@@ -119,7 +119,7 @@ export default function ReviewsSection({ productId, reviews, canReview }: Review
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <p className="text-foreground font-bold text-sm uppercase tracking-wide">
-                      {rev.user?.email?.split('@')[0] || "Anonymous Entity"}
+                      {rev.authorName}
                     </p>
                     <p className="text-green-500 font-mono text-[8px] uppercase tracking-widest mt-1 border border-green-500/20 bg-green-500/10 inline-block px-2 py-0.5">
                       Verified Acquisition

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "../../lib/admin-auth";
+import { logoutAdmin } from "./actions";
 import { LayoutDashboard, ShoppingCart, Package, Users, LogOut, Mail, Tag } from "lucide-react";
 
 
@@ -49,12 +50,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </nav>
 
         <div className="p-4 border-t border-foreground/10 shrink-0">
-          <Link 
-            href="/admin-login" 
-            className="w-full flex items-center gap-3 p-3 text-ink-500 hover:text-red-500 hover:bg-red-500/10 transition-colors font-mono text-xs uppercase tracking-widest"
-          >
-            <LogOut className="w-4 h-4" /> Terminate Session
-          </Link>
+          {/* Real logout: clears the admin session cookie (it used to be a plain link) */}
+          <form action={logoutAdmin}>
+            <button
+              type="submit"
+              className="w-full flex items-center gap-3 p-3 text-ink-500 hover:text-red-500 hover:bg-red-500/10 transition-colors font-mono text-xs uppercase tracking-widest"
+            >
+              <LogOut className="w-4 h-4" /> Terminate Session
+            </button>
+          </form>
         </div>
       </aside>
 
@@ -62,7 +66,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex-1 flex flex-col relative">
         <header className="lg:hidden h-16 bg-ink-950 border-b border-foreground/10 flex items-center justify-between px-6 shrink-0 sticky top-16 z-20">
           <h1 className="font-black italic uppercase tracking-tighter text-lg text-foreground">Command Center</h1>
-          <Link href="/admin-login" className="text-red-500"><LogOut className="w-5 h-5"/></Link>
+          <form action={logoutAdmin}>
+            <button type="submit" className="text-red-500" aria-label="Terminate session"><LogOut className="w-5 h-5"/></button>
+          </form>
         </header>
 
         <main className="flex-1 p-4 md:p-10 w-full relative z-10 bg-void">

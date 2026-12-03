@@ -1,10 +1,22 @@
 'use server'
 
 import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { ADMIN_COOKIE, ADMIN_SESSION_SECONDS, configuredPasscode, createAdminToken } from '../../lib/admin-auth'
 import { safeEqual } from '../../lib/security'
+import { clientIp, takeRateLimit } from '../../lib/rate-limit'
+
+const MAX_ATTEMPTS = 8
+const ATTEMPT_WINDOW_MS = 15 * 60 * 1000
 
 export async function verifyAdminPasscode(formData: FormData) {
+  // Brute-force protection: limited attempts per IP per 15 minutes
+  // (process-local; see lib/rate-limit.ts note about multi-instance hosting)
+  const limit = takeRateLimit(`admin-login:${await clientIp()}`, MAX_ATTEMPTS, ATTEMPT_WINDOW_MS, 2)
+  if (!limit.allowed) {
+    return { success: false, error: `Too many attempts. Try again in ${Math.ceil(limit.retryAfter / 60)} min.` }
+  }
+
   try {
     const rawInput = formData.get('passcode')
     const passcode = configuredPasscode()
@@ -33,9 +45,11 @@ export async function verifyAdminPasscode(formData: FormData) {
     }
 
     return { success: false, error: "Access Denied: Invalid Clearance Code" }
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Auth Engine Exception:", err)
     return { success: false, error: "Internal Telemetry Exception" }
+  } finally {
+    limit.release()
   }
 }
 
@@ -43,4 +57,11 @@ export async function terminateAdminSession() {
   const cookieStore = await cookies()
   cookieStore.delete(ADMIN_COOKIE)
   return { success: true }
+}
+
+/** Form action for the admin "Terminate Session" buttons: end the session, then go to login. */
+export async function logoutAdmin() {
+  const cookieStore = await cookies()
+  cookieStore.delete(ADMIN_COOKIE)
+  redirect('/admin-login')
 }

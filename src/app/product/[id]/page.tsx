@@ -2,7 +2,8 @@ import prisma from "../../../lib/prisma";
 import { notFound } from "next/navigation";
 import ProductActions from "../../../components/ProductActions"; 
 import PDPGallery from "../../../components/PDPGallery"; 
-import ReviewsSection from "../../../components/ReviewsSection"; // NEW IMPORT
+import ReviewsSection from "../../../components/ReviewsSection";
+import { ORDER_STATUS, REVENUE_STATUSES } from "../../../lib/orders";
 import { createClient } from "../../../utils/supabase/server"; // NEW IMPORT
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
@@ -23,9 +24,14 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   if (!product) notFound();
 
-  // 2. Pre-format dates for hydration safety
+  // 2. Only what the UI shows goes to the browser: no reviewer emails or user ids in the page data
+  //    (the name shown is the part of the email before "@", computed here on the server).
+  //    Dates are pre-formatted for hydration safety.
   const formattedReviews = product.reviews.map(rev => ({
-    ...rev,
+    id: rev.id,
+    rating: rev.rating,
+    comment: rev.comment,
+    authorName: rev.user?.email?.split('@')[0] || "Anonymous Entity",
     displayDate: new Intl.DateTimeFormat('en-IN', {
       day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
     }).format(new Date(rev.createdAt))
@@ -34,10 +40,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   // 3. SECURE CHECK: Did THIS user buy THIS product?
   let canReview = false;
   if (user) {
+    // Same rule as submitReview: paid orders (and legacy "Processing") only
     const hasBought = await prisma.orderItem.findFirst({
       where: {
         productId: id,
-        order: { userId: user.id }
+        order: { userId: user.id, status: { in: [...REVENUE_STATUSES, ORDER_STATUS.LEGACY_PROCESSING] } }
       }
     });
     // Check if they already reviewed it so we don't show the form unnecessarily
