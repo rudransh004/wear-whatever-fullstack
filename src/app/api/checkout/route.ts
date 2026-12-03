@@ -7,6 +7,8 @@ import { ORDER_STATUS } from "../../../lib/orders";
 import { ensureDbUser } from "../../../lib/users";
 import { computeTotals, MAX_ITEM_QUANTITY } from "../../../lib/pricing";
 
+const SIZES = ["S", "M", "L", "XL", "XXL"];
+
 export async function POST(req: Request) {
   try {
     const supabase = await createClient();
@@ -15,11 +17,18 @@ export async function POST(req: Request) {
     const { customer, items, couponCode } = await req.json();
     if (!customer || !Array.isArray(items) || items.length === 0 || items.length > 50 || typeof customer.name !== "string" || typeof customer.address !== "string" || customer.name.trim().length < 2 || customer.name.length > 100 || customer.address.trim().length < 10 || customer.address.length > 1000) return jsonError("Invalid checkout request.", 400);
 
-    // The browser supplies IDs and integer quantities only; DB product data is the price authority.
-    const quantities = new Map<string, number>();
+    // The browser supplies IDs, sizes and integer quantities only; DB product data is the price authority.
+    const quantities = new Map<string, number>(); // per product (limit applies across sizes)
+    const lines = new Map<string, { productId: string; size: string | null; quantity: number }>(); // per product+size
     for (const item of items) {
       if (typeof item?.id !== "string" || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_ITEM_QUANTITY) return jsonError("Invalid cart item.", 400);
+      const size = item.size === undefined || item.size === null || item.size === "" ? null : item.size;
+      if (size !== null && !SIZES.includes(size)) return jsonError("Invalid size selected.", 400);
       quantities.set(item.id, (quantities.get(item.id) ?? 0) + item.quantity);
+      const lineKey = `${item.id}|${size ?? ""}`;
+      const line = lines.get(lineKey) ?? { productId: item.id, size, quantity: 0 };
+      line.quantity += item.quantity;
+      lines.set(lineKey, line);
     }
     if ([...quantities.values()].some(q => q > MAX_ITEM_QUANTITY)) return jsonError(`You can order at most ${MAX_ITEM_QUANTITY} of one design (all sizes combined).`, 400);
     const products = await prisma.product.findMany({ where: { id: { in: [...quantities.keys()] } } });
@@ -50,7 +59,9 @@ export async function POST(req: Request) {
       status: ORDER_STATUS.PENDING,
       customerName: customer.name.trim(), customerEmail: user.email ?? "", address: customer.address.trim(), userId: user.id,
       subtotal, deliveryFee, discount, totalAmount: total, couponCode: normalizedCoupon,
-      items: { create: [...quantities.entries()].map(([productId, quantity]) => { const product = productById.get(productId)!; return { productId, name: product.name, price: product.price, quantity }; }) },
+      // One line per product+size. OrderItem has no size column yet, so the size is recorded in the
+      // item name snapshot (e.g. "Super Cars Collection (Size M)") and shows up in admin + account.
+      items: { create: [...lines.values()].map(({ productId, size, quantity }) => { const product = productById.get(productId)!; return { productId, name: size ? `${product.name} (Size ${size})` : product.name, price: product.price, quantity }; }) },
     } });
     const amount = total.toFixed(2), productinfo = "WearWhatever_Order", firstname = customer.name.trim().split(/\s+/)[0], email = user.email ?? "";
     const phone = typeof customer.phone === "string" && /^\d{10}$/.test(customer.phone) ? customer.phone : "9999999999";
