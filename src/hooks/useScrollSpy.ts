@@ -3,12 +3,18 @@ import { useState, useEffect } from 'react';
 
 export function useScrollSpy(ids: string[]) {
   const [activeId, setActiveId] = useState<string>(ids[0]);
+  // Callers pass a new array literal every render; key the effect on its contents instead.
+  const key = ids.join('|');
 
   useEffect(() => {
-    const handleScroll = () => {
-      let currentActive = ids[0];
-      
-      for (const id of ids) {
+    const sectionIds = key.split('|');
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      let currentActive = sectionIds[0];
+
+      for (const id of sectionIds) {
         const element = document.getElementById(id);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -19,15 +25,23 @@ export function useScrollSpy(ids: string[]) {
           }
         }
       }
-      
+
       setActiveId(currentActive);
     };
 
+    // At most one layout read per animation frame, however many scroll events fire.
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Trigger once on mount
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [ids]);
+    update(); // Trigger once on mount
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [key]);
 
   return activeId;
 }

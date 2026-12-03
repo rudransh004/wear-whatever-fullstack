@@ -74,7 +74,7 @@ export default function Navbar() {
           
           <div className="flex-shrink-0 flex items-center">
             <Link href="/">
-              <img src="/logo.png" alt="Wear Whatever Logo" className="h-7 sm:h-8 md:h-10 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity" />
+              <img src="/logo.webp" width={600} height={170} alt="Wear Whatever Logo" className="h-7 sm:h-8 md:h-10 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity" />
             </Link>
           </div>
 

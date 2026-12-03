@@ -75,10 +75,10 @@ export default function ProductCard({ product }: ProductProps) {
               src={img}
               alt={`${product.name} - View ${idx + 1}`}
               fill
-              sizes="(max-width: 768px) 100vw, 33vw"
+              // Grid is 1 / 2 / 4 columns (sm:grid-cols-2 lg:grid-cols-4). Lazy-loaded: the shop is below the fold.
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
               className="object-cover object-center"
               quality={75}
-              priority={idx === currentImageIdx}
             />
           </div>
         ))}

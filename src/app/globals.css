@@ -137,3 +137,20 @@
 .animate-marquee {
   animation: marquee 20s linear infinite;
 }
+
+/* HeroGallery floating dust: y 0 -> -150px -> 0, opacity .1 -> .5 -> .1, eased per segment.
+   Duration/delay/depth are set per particle inline. */
+@keyframes hero-dust {
+  0%, 100% { transform: translateZ(var(--dust-z, 0px)) translateY(0); opacity: 0.1; }
+  50% { transform: translateZ(var(--dust-z, 0px)) translateY(-150px); opacity: 0.5; }
+}
+.hero-dust {
+  animation-name: hero-dust;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+[data-offscreen] .hero-dust {
+  animation-play-state: paused;
+}

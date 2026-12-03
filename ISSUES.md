@@ -96,7 +96,7 @@ Fix one at a time, top to bottom. Tick `[x]` when done.
   It is never called from checkout, and `lib/cashfree.ts` hardcodes SANDBOX. Pick one gateway.
 - [ ] **M12. `prisma/seed.ts` deletes all products** 📖
   That wipes wishlists and reviews and orphans order items. Don't run it until it is fixed.
-- [ ] **M13. Random values during render in `HeroGallery.tsx:275-288`** 📖
+- [x] **M13. Random values during render in `HeroGallery.tsx:275-288`** 📖. *Fixed: the particle layout is generated once, after mount.*
   `Math.random()` runs during render, which risks a hydration mismatch.
 
 ## ⚪ Low and cleanup

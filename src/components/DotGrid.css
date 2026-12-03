@@ -13,10 +13,11 @@
   position: relative;
 }
 
+/* Viewport-sized canvas that sticks while the section scrolls past (see DotGrid.jsx).
+   Width/height are set from JS. */
 .dot-grid__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  position: sticky;
+  top: 0;
+  display: block;
   pointer-events: none;
 }

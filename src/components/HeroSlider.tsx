@@ -15,8 +15,8 @@ export default function HeroSlider() {
       isMasterBrandSlide: true,
       badge: "STYLE WITHOUT PERMISSION",
       subtext: "Algorithmic brutalism meets high-end comfort. Every piece is minted once, uniquely engineered, and delivered to your doorstep.",
-      desktopImg: "/banners/slide1.png",
-      mobileImg: "/banners/slide-mobile-1.png",
+      desktopImg: "/banners/slide1.webp",
+      mobileImg: "/banners/slide-mobile-1.webp",
       cta1Text: "Enter AI Studio",
       cta1Link: "/studio",
       cta2Text: "Shop Drop 01",
@@ -28,8 +28,8 @@ export default function HeroSlider() {
       headline: "ARCHITECTURE AS APPAREL",
       badge: "HEAVYWEIGHT LUXURY",
       subtext: "Crafted with 280+ GSM ultra-premium cotton. Our silhouettes feature a structured, architectural drape that redefines modern streetwear comfort.",
-      desktopImg: "/banners/slide2.png",
-      mobileImg: "/banners/slide-mobile-2.png",
+      desktopImg: "/banners/slide2.webp",
+      mobileImg: "/banners/slide-mobile-2.webp",
       cta1Text: "Shop the Collection",
       cta1Link: "/#shop",
       cta2Text: "Fabric Specs",
@@ -41,8 +41,8 @@ export default function HeroSlider() {
       headline: "MINTED ONCE, NEVER AGAIN",
       badge: "1-OF-1 GUARANTEE",
       subtext: "We reject the culture of mass-reproduction. The design you generate is locked to your identity—zero reprints, zero mass-market duplication.",
-      desktopImg: "/banners/slide3.png",
-      mobileImg: "/banners/slide-mobile-3.png",
+      desktopImg: "/banners/slide3.webp",
+      mobileImg: "/banners/slide-mobile-3.webp",
       cta1Text: "Start Minting",
       cta1Link: "/studio",
       cta2Text: "Understand Policy",
@@ -54,8 +54,8 @@ export default function HeroSlider() {
       headline: "YOUR VISION, OUR CRAFT",
       badge: "AI DESIGN STUDIO",
       subtext: "Transform subjective thought into physical reality. Our proprietary neural node translates your prompts into precision-mapped apparel assets.",
-      desktopImg: "/banners/slide4.png",
-      mobileImg: "/banners/slide-mobile-4.jpeg",
+      desktopImg: "/banners/slide4.webp",
+      mobileImg: "/banners/slide-mobile-4.webp",
       cta1Text: "Launch Studio",
       cta1Link: "/studio",
       cta2Text: "Learn Pipeline",
@@ -67,8 +67,8 @@ export default function HeroSlider() {
       headline: "JOIN THE VOID",
       badge: "MEMBER VAULT ACCESS",
       subtext: "Secure your place in our creative ecosystem. Join the community pushing the boundaries of algorithmic fashion and artisanal manufacturing.",
-      desktopImg: "/banners/slide5.png",
-      mobileImg: "/banners/slide-mobile-5.jpeg",
+      desktopImg: "/banners/slide5.webp",
+      mobileImg: "/banners/slide-mobile-5.webp",
       cta1Text: "Create Profile",
       cta1Link: "/login",
       cta2Text: "Explore Drops",
@@ -101,8 +101,16 @@ export default function HeroSlider() {
           >
             <picture className="absolute inset-0 z-0">
               <source media="(min-width: 768px)" srcSet={slide.desktopImg} />
-              <img src={slide.mobileImg} alt={slide.badge} className="w-full h-full object-cover object-center filter brightness-[0.6]" />
+              <img
+                src={slide.mobileImg}
+                alt={slide.badge}
+                className="w-full h-full object-cover object-center"
+                fetchPriority={idx === 0 ? "high" : "low"}
+                decoding={idx === 0 ? "sync" : "async"}
+              />
             </picture>
+            {/* 40% black overlay == brightness(0.6), but without re-filtering a full-screen image every frame */}
+            <div className="absolute inset-0 z-0 bg-black/40 pointer-events-none" />
 
             <div className="absolute inset-0 bg-gradient-to-t from-background via-void/30 to-transparent z-10" />
 

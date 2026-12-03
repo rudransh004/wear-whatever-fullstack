@@ -19,7 +19,7 @@ export default async function Home() {
   const announcementText = "DROP 01: THE VOID IS LIVE • FREE EXPRESS SHIPPING OVER ₹1,999 • MINT YOUR 1-OF-1 CUSTOM PIECE NOW •";
 
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden selection:bg-accent selection:text-black font-sans text-foreground">
+    <main className="min-h-screen bg-background overflow-x-clip selection:bg-accent selection:text-black font-sans text-foreground">
       
 
       {/* KINETIC ANNOUNCEMENT RIBBON */}
@@ -40,7 +40,7 @@ export default async function Home() {
         <InteractiveHero />
       </div>
 
-      <section id="shop" className="w-full bg-background pt-20 pb-24 relative z-10 overflow-hidden">
+      <section id="shop" className="w-full bg-background pt-20 pb-24 relative z-10 overflow-clip">
         
         {/* NEW INTERACTIVE BACKGROUND */}
         <div className="absolute inset-0 z-0 opacity-80 pointer-events-auto">

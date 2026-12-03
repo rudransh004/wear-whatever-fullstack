@@ -4,7 +4,11 @@ import { useState, useEffect, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { loginWithPassword, signupWithPassword, loginWithMagicLink, loginWithOAuth } from "./actions"
 import { createClient } from "../../utils/supabase/client"
-import { GridScan } from "../../components/GridScan" // <-- NEW IMPORT
+import dynamic from "next/dynamic"
+
+// three.js + postprocessing + face-api are heavy: load the background in its own chunk
+// so the login form is interactive first. It renders nothing on the server anyway (WebGL).
+const GridScan = dynamic(() => import("../../components/GridScan").then((m) => m.GridScan), { ssr: false })
 
 function LoginContent() {
   const [activeTab, setActiveTab] = useState<'password' | 'magic'>('password')
