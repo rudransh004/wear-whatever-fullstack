@@ -86,6 +86,7 @@ export default function HeroSlider() {
 
   return (
     <div 
+      id="hero"
       className="dark relative w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-7rem)] bg-background overflow-hidden select-none font-sans"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

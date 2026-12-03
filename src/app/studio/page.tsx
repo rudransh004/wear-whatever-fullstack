@@ -118,7 +118,9 @@ export default function StudioPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-['DM_Sans'] overflow-x-hidden pt-24 pb-24">
+    <div className="min-h-screen bg-background text-foreground font-[family-name:var(--font-dm-sans)] overflow-x-hidden pt-24 pb-24">
+      {/* "Newsflash BB" display font for the heading (React hoists this into <head>, loaded once) */}
+      <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/newsflash-bb" precedence="default" />
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         
         {/* ================= LEFT COLUMN: CONTROLS ================= */}

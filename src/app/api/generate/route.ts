@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 import crypto from "crypto";
+// Static import so the workflow is bundled with the function (fs.readFileSync of src/ isn't traced on Vercel)
+import workflowTemplate from "./workflow_api.json";
 import { createClient } from "../../../utils/supabase/server";
 import { prisma } from "../../../lib/prisma";
 import { takeRateLimit } from "../../../lib/rate-limit";
@@ -11,6 +11,23 @@ export const runtime = "nodejs";
 export const maxDuration = 90;
 const COMFY_URL = process.env.COMFYUI_URL ?? "http://127.0.0.1:8188";
 const timeoutFetch = (url: string, init?: RequestInit, timeout = 10_000) => fetch(url, { ...init, signal: AbortSignal.timeout(timeout), cache: "no-store" });
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+
+/**
+ * Fetch the finished image from ComfyUI on the server and return it as a data: URL.
+ * Handing the browser ComfyUI's own http://127.0.0.1:8188 URL didn't work: the CSP blocks
+ * http images, and in production that address isn't the ComfyUI machine. A data: URL is allowed
+ * by the CSP and is same-origin for the crop canvas.
+ */
+async function fetchImageAsDataUrl(url: string) {
+  const res = await timeoutFetch(url, undefined, 20_000);
+  if (!res.ok) throw new Error(`ComfyUI image fetch failed (${res.status})`);
+  const type = res.headers.get("content-type") ?? "image/png";
+  if (!type.startsWith("image/")) throw new Error("ComfyUI returned a non-image response");
+  const bytes = Buffer.from(await res.arrayBuffer());
+  if (bytes.length > MAX_IMAGE_BYTES) throw new Error("Generated image is too large");
+  return `data:${type};base64,${bytes.toString("base64")}`;
+}
 
 export async function POST(req: Request) {
   let release: (() => void) | undefined;
@@ -33,7 +50,7 @@ export async function POST(req: Request) {
     if (charged.count === 0 && !profile?.isProUser) return jsonError("No image credits remaining.", 403);
     creditCharged = charged.count === 1;
 
-    const workflow = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "app", "api", "generate", "workflow_api.json"), "utf8"));
+    const workflow = structuredClone(workflowTemplate) as Record<string, { inputs: Record<string, unknown> }>;
     workflow["3"].inputs.seed = crypto.getRandomValues(new Uint32Array(1))[0];
     workflow["6"].inputs.text = prompt.trim();
     const queued = await timeoutFetch(`${COMFY_URL}/prompt`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: workflow }) });
@@ -49,7 +66,10 @@ export async function POST(req: Request) {
       const outputs = result[promptId]?.outputs ?? {};
       for (const node of Object.values(outputs) as Array<{ images?: Array<{ filename: string; subfolder?: string }> }>) {
         const image = node.images?.[0];
-        if (image) return NextResponse.json({ success: true, imageUrl: `${COMFY_URL}/view?filename=${encodeURIComponent(image.filename)}&type=output${image.subfolder ? `&subfolder=${encodeURIComponent(image.subfolder)}` : ""}` });
+        if (image) {
+          const viewUrl = `${COMFY_URL}/view?filename=${encodeURIComponent(image.filename)}&type=output${image.subfolder ? `&subfolder=${encodeURIComponent(image.subfolder)}` : ""}`;
+          return NextResponse.json({ success: true, imageUrl: await fetchImageAsDataUrl(viewUrl) });
+        }
       }
     }
     throw new Error("ComfyUI job timed out");

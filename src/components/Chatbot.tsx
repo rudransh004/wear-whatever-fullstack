@@ -36,7 +36,17 @@ function MessageBubble({ message }: { message: UIMessage }) {
 export default function Chatbot({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
-  const { messages, sendMessage, status } = useChat();
+  const { messages, sendMessage, status, error } = useChat();
+
+  // The API answers errors with JSON ({ error, message }); show something readable instead of nothing
+  const errorText = (() => {
+    if (!error) return null;
+    const raw = error.message || '';
+    if (raw.includes('RATE_LIMIT_EXCEEDED') || raw.includes('free AI tokens')) return "You've used all your free AI Stylist messages.";
+    if (raw.includes('Unauthorized')) return 'Please log in to chat with the AI Stylist.';
+    if (raw.includes('too long')) return 'That message is too long. Please shorten it and try again.';
+    return 'The AI Stylist is unavailable right now. Please try again in a moment.';
+  })();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -150,7 +160,13 @@ export default function Chatbot({ isLoggedIn = false }: { isLoggedIn?: boolean }
                   Stylist is cooking up a response...
                 </div>
               )}
-              
+
+              {errorText && !isLoading && (
+                <div role="alert" className="border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-xs font-mono p-3">
+                  {errorText}
+                </div>
+              )}
+
               <div ref={messagesEndRef} />
             </div>
 

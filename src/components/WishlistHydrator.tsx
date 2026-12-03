@@ -1,28 +1,37 @@
 // src/components/WishlistHydrator.tsx
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useWishlist } from "../lib/store";
+import { createClient } from "../utils/supabase/client";
 
-export default function WishlistHydrator({ 
-  wishlistIds, 
-  userId 
-}: { 
+export default function WishlistHydrator({
+  wishlistIds,
+  userId
+}: {
   wishlistIds: string[];
   userId: string | null;
 }) {
   const { setWishlist, setUserId } = useWishlist();
-  
-  // Use a ref to prevent unnecessary re-renders in React 19 strict mode
-  const hasHydrated = useRef(false);
 
+  // Sync whenever the server-provided user or list actually changes (login, logout, revalidation).
+  // It used to sync only once per page load, so after logging out the old hearts stayed filled.
+  const idsKey = wishlistIds.join(",");
   useEffect(() => {
-    if (!hasHydrated.current) {
-      setWishlist(wishlistIds);
-      setUserId(userId);
-      hasHydrated.current = true;
-    }
-  }, [wishlistIds, userId, setWishlist, setUserId]);
+    setWishlist(idsKey ? idsKey.split(",") : []);
+    setUserId(userId);
+  }, [idsKey, userId, setWishlist, setUserId]);
 
-  return null; 
+  // Also clear immediately on a client-side sign-out (before any server re-render)
+  useEffect(() => {
+    const { data } = createClient().auth.onAuthStateChange((event: string) => {
+      if (event === "SIGNED_OUT") {
+        setUserId(null);
+        setWishlist([]);
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, [setWishlist, setUserId]);
+
+  return null;
 }

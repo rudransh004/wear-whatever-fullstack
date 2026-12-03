@@ -3,24 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 31536000,
+    // Only hosts the site actually serves images from. A wildcard ("**") turned /_next/image into
+    // an open resizing proxy for any https URL (bandwidth/cost abuse, with 1-year caching).
+    // Add a host here if product images are ever stored somewhere new.
     remotePatterns: [
-      // 1. WILDCARD: Allows all secure HTTPS images (Supabase, Unsplash, Flipkart, etc.)
-      // This guarantees no images are blocked during development.
-      {
-        protocol: 'https',
-        hostname: '**', 
-      },
-      // 2. LOCAL AI: Keeps your ComfyUI HTTP connection working perfectly
-      {
-        protocol: 'http',
-        hostname: '127.0.0.1',
-        port: '8188',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https', hostname: 'images.pexels.com'},
-      {  protocol: 'https', hostname: 'images.unsplash.com',
-      },
+      { protocol: 'https', hostname: '**.supabase.co', pathname: '/storage/v1/object/**' }, // product uploads
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'images.pexels.com' },
     ],
   },
 };

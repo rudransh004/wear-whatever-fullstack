@@ -2,10 +2,19 @@
 import { useFilters } from "../lib/store";
 import { Search } from "lucide-react";
 
-const categories = ["All", "Oversized", "Graphic", "Anime", "Artist", "Automotive", "Essential", "Urban"];
+// Curated order shown first; any other categories that exist in the catalogue follow alphabetically.
+const FEATURED = ["Oversized", "Graphic", "Anime", "Artist", "Automotive", "Essential", "Urban"];
 
-export default function FilterBar() {
+// "Space_edition" -> "Space edition" (label only; filtering uses the exact category value)
+const label = (cat: string) => cat.replace(/_/g, " ");
+
+export default function FilterBar({ available }: { available?: string[] }) {
   const { searchQuery, setSearchQuery, selectedCategory, setCategory } = useFilters();
+  // Without `available`, fall back to the curated list (previous behaviour).
+  // Previously products in e.g. "Lifestyle" or "Crop Top" were only reachable via "All".
+  const extra = (available ?? []).filter((c) => c && !FEATURED.includes(c)).sort((a, b) => a.localeCompare(b));
+  const featured = available ? FEATURED.filter((c) => available.includes(c)) : FEATURED;
+  const categories = ["All", ...featured, ...extra];
 
   return (
     <div className="max-w-7xl mx-auto mb-10 w-full">
@@ -23,7 +32,7 @@ export default function FilterBar() {
                 : "bg-ink-900/50 text-ink-400 border border-foreground/5 hover:border-foreground/30 hover:text-foreground"
               }`}
             >
-              {cat}
+              {label(cat)}
             </button>
           ))}
         </div>

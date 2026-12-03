@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 // Adjust this import path if your actions are located elsewhere
 import { getOrderById } from "../../lib/actions";
+import { createClient } from "../../utils/supabase/client";
 
 // Helper to map DB status to timeline steps
 // Steps: 0 Order placed, 1 Processing, 2 Dispatched, 3 Delivered (4 steps)
@@ -61,7 +62,11 @@ export default function OrdersPage() {
           localStorage.setItem("wear_whatever_recent_orders", JSON.stringify(updated));
         }
       } else {
-        setError("Order not found. Please verify your ID and try again.");
+        // Orders are private to their owner: guests get a login prompt, not a misleading "not found"
+        const { data: { user } } = await createClient().auth.getUser();
+        setError(user
+          ? "Order not found. Please verify your ID and try again."
+          : "Please log in to track your order. Orders are only visible to the account that placed them.");
       }
     } catch (err) {
       setError("Network anomaly. Please try transmitting again.");

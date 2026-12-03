@@ -69,7 +69,7 @@ export default async function Home() {
               <h2 className="text-2xl md:text-3xl font-black text-foreground uppercase tracking-tighter">Current Drop</h2>
             </div>
             <div className="w-full md:w-auto">
-              <FilterBar />
+              <FilterBar available={[...new Set(products.map((p) => p.category))]} />
             </div>
           </div>
           
