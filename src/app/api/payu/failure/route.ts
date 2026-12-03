@@ -1,32 +1,34 @@
 import { NextResponse } from "next/server";
 import { prisma } from "../../../../lib/prisma";
+import { applicationUrl } from "../../../../lib/security";
+import { verifyPayuResponse } from "../../../../lib/payu";
+import { AWAITING_PAYMENT, ORDER_STATUS } from "../../../../lib/orders";
 
 export async function POST(req: Request) {
+  // Canonical site URL (never derived from Host / X-Forwarded-* headers, which callers control)
+  const baseUrl = applicationUrl();
   try {
-    const formData = await req.formData();
-    const txnid = formData.get("txnid") as string;
-    
-    // 💡 THE FIX: Dynamically reconstruct the base URL from proxy headers (just like success route)
-    const protocol = req.headers.get("x-forwarded-proto") || "http";
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "localhost:3000";
-    const baseUrl = `${protocol}://${host}`;
+    const payu = verifyPayuResponse(await req.formData());
 
-    // 1. Update order status to FAILED so you have a record of abandoned checkouts
-    if (txnid) {
-      await prisma.order.update({
-        where: { id: txnid },
-        data: { status: "FAILED" }
-      });
-      console.log(`❌ PayU Order ${txnid} marked as FAILED.`);
+    // Only an authentic PayU callback may change an order, and only one still awaiting payment:
+    // a forged or replayed post can't turn a PAID / shipped order into FAILED.
+    if (payu) {
+      const order = await prisma.order.findUnique({ where: { id: payu.txnid }, select: { totalAmount: true } });
+      if (order && Number(payu.amount) === order.totalAmount) {
+        const { count } = await prisma.order.updateMany({
+          where: { id: payu.txnid, status: { in: AWAITING_PAYMENT } },
+          data: { status: ORDER_STATUS.FAILED },
+        });
+        if (count) console.log(`PayU order ${payu.txnid} marked as FAILED.`);
+      }
+    } else {
+      console.warn("PayU failure callback ignored: hash verification failed");
     }
 
-    // 2. Redirect back to the cart or a failure page dynamically
-    return NextResponse.redirect(`${baseUrl}/cart?error=payment_failed`, 303);
-
-  } catch (error: any) {
-    console.error("PayU Failure Callback Error:", error.message);
-    const protocol = req.headers.get("x-forwarded-proto") || "http";
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "localhost:3000";
-    return NextResponse.redirect(`${protocol}://${host}/`, 303);
+    // Back to checkout (the cart is kept until a verified success), with a visible message
+    return NextResponse.redirect(`${baseUrl}/checkout?error=payment_failed`, 303);
+  } catch (error) {
+    console.error("PayU failure callback error", error);
+    return NextResponse.redirect(`${baseUrl}/checkout?error=payment_failed`, 303);
   }
 }

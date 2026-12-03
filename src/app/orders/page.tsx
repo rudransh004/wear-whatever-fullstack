@@ -9,13 +9,20 @@ import Image from "next/image";
 import { getOrderById } from "../../lib/actions";
 
 // Helper to map DB status to timeline steps
+// Steps: 0 Order placed, 1 Processing, 2 Dispatched, 3 Delivered (4 steps)
 const getStepFromStatus = (status: string) => {
-  const s = status?.toLowerCase() || "processing";
-  if (s.includes("delivered")) return 4;
-  if (s.includes("out for delivery")) return 3;
-  if (s.includes("shipped") || s.includes("dispatched")) return 2;
-  if (s.includes("processing")) return 1;
-  return 0; // Placed / Pending
+  const s = status?.toLowerCase() || "";
+  if (s.includes("delivered")) return 3;
+  if (s.includes("shipped") || s.includes("dispatched") || s.includes("out for delivery")) return 2;
+  if (s === "paid" || s.includes("processing")) return 1; // paid = being prepared
+  return 0; // Pending (awaiting payment) / failed
+};
+
+// Orders whose payment never completed: shown with a notice instead of a delivery promise
+const paymentNotice = (status: string) => {
+  if (status === "FAILED") return "Payment failed for this order. No money was captured; you can place the order again from your cart.";
+  if (status === "Pending") return "We haven't received payment for this order yet. If you completed payment, it can take a few minutes to update.";
+  return null;
 };
 
 export default function OrdersPage() {
@@ -113,7 +120,7 @@ export default function OrdersPage() {
           <button 
             type="submit" 
             disabled={loading || !orderId} 
-            className="shrink-0 bg-accent text-black px-12 py-5 font-black uppercase tracking-[0.2em] hover:bg-foreground transition-all disabled:opacity-50 disabled:hover:bg-accent shadow-[0_0_20px_rgba(240,200,8,0.1)]"
+            className="shrink-0 bg-accent text-black px-12 py-5 font-black uppercase tracking-[0.2em] hover:bg-foreground hover:text-void transition-all disabled:opacity-50 disabled:hover:bg-accent shadow-[0_0_20px_rgba(240,200,8,0.1)]"
           >
             {loading ? "SCANNING..." : "LOCATE"}
           </button>
@@ -219,6 +226,12 @@ export default function OrdersPage() {
                 <p className="text-foreground font-mono text-lg font-bold">{edd.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
               </div>
             </div>
+
+            {paymentNotice(orderData.status) && (
+              <div role="status" className="border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 p-4 font-mono text-xs leading-relaxed">
+                {paymentNotice(orderData.status)}
+              </div>
+            )}
 
             {/* TIMELINE STEPPER */}
             <div className="bg-ink-950 border border-foreground/5 p-8 relative overflow-hidden">

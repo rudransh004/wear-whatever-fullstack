@@ -45,7 +45,7 @@ export default async function AdminCouponsPage() {
               <input type="number" name="minCartValue" defaultValue="0" min="0" className="bg-void border border-foreground/10 p-3 text-foreground outline-none focus:border-accent-ink" />
             </div>
 
-            <button type="submit" className="w-full bg-accent text-black py-4 font-bold uppercase tracking-widest hover:bg-foreground transition-colors mt-4">
+            <button type="submit" className="w-full bg-accent text-black py-4 font-bold uppercase tracking-widest hover:bg-foreground hover:text-void transition-colors mt-4">
               Create Coupon
             </button>
           </form>

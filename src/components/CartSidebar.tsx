@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "../utils/supabase/client";
 import { Plus, Minus, Trash2, Tag } from "lucide-react";
+import { computeTotals, MAX_ITEM_QUANTITY } from "../lib/pricing";
 
 export default function CartSidebar() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, updateSize, appliedCoupon, setCoupon } = useCart();
@@ -26,20 +27,11 @@ export default function CartSidebar() {
     if (isOpen) checkUser();
   }, [isOpen, supabase]);
 
-  // MATH ENGINE
-  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const deliveryFee = subtotal > 0 && subtotal < 1499 ? 50 : 0;
-  
-  let discountAmount = 0;
-  if (appliedCoupon) {
-    if (appliedCoupon.type === "PERCENTAGE") {
-      discountAmount = (subtotal * appliedCoupon.value) / 100;
-    } else {
-      discountAmount = appliedCoupon.value;
-    }
-  }
-  
-  const finalTotal = subtotal + deliveryFee - discountAmount;
+  // MATH ENGINE: shared with checkout and the API (lib/pricing.ts), so the total matches what PayU charges
+  const { subtotal, deliveryFee, discount: discountAmount, total: finalTotal, couponApplies } = computeTotals(
+    items.reduce((acc, item) => acc + item.price * item.quantity, 0),
+    appliedCoupon
+  );
 
   const handleApplyPromo = async () => {
     setPromoError("");
@@ -120,7 +112,12 @@ export default function CartSidebar() {
                       <div className="flex items-center border border-foreground/20 bg-void">
                         <button onClick={() => updateQuantity(itemKey, item.quantity - 1)} className="w-7 h-7 flex items-center justify-center text-ink-400 hover:text-foreground hover:bg-foreground/10 font-mono"><Minus size={12} /></button>
                         <span className="w-8 text-center font-mono text-xs font-bold text-foreground">{item.quantity}</span>
-                        <button onClick={() => updateQuantity(itemKey, item.quantity + 1)} className="w-7 h-7 flex items-center justify-center text-ink-400 hover:text-foreground hover:bg-foreground/10 font-mono"><Plus size={12} /></button>
+                        <button
+                          onClick={() => updateQuantity(itemKey, item.quantity + 1)}
+                          disabled={items.filter((i) => i.id === item.id).reduce((n, i) => n + i.quantity, 0) >= MAX_ITEM_QUANTITY}
+                          title={`Max ${MAX_ITEM_QUANTITY} per design`}
+                          className="w-7 h-7 flex items-center justify-center text-ink-400 hover:text-foreground hover:bg-foreground/10 font-mono disabled:opacity-30 disabled:cursor-not-allowed"
+                        ><Plus size={12} /></button>
                       </div>
                     </div>
                   </div>
@@ -158,19 +155,24 @@ export default function CartSidebar() {
 
             {/* Price Breakdown */}
             <div className="space-y-2 font-mono text-xs">
-              <div className="flex justify-between text-ink-400"><span>Subtotal (GST Included)</span><span>₹{items.reduce((acc, item) => acc + item.price * item.quantity, 0)}</span></div>
+              <div className="flex justify-between text-ink-400"><span>Subtotal (GST Included)</span><span>₹{subtotal}</span></div>
               <div className="flex justify-between text-ink-400"><span>Delivery Fee</span><span>{deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</span></div>
-              {appliedCoupon && (
-                <div className="flex justify-between text-green-500"><span>Discount</span><span>-₹{Math.round(discountAmount)}</span></div>
+              {appliedCoupon && couponApplies && (
+                <div className="flex justify-between text-green-600 dark:text-green-500"><span>Discount</span><span>-₹{discountAmount}</span></div>
+              )}
+              {appliedCoupon && !couponApplies && (
+                <p className="text-orange-600 dark:text-orange-400 text-[10px] uppercase">
+                  {appliedCoupon.code} needs a subtotal of ₹{appliedCoupon.minCartValue}. Add items to use it.
+                </p>
               )}
             </div>
 
             <div className="flex justify-between items-end border-t border-foreground/10 pt-4 mb-4">
               <span className="text-ink-500 font-mono uppercase text-xs tracking-widest">Total</span>
-              <span className="text-2xl font-mono text-foreground">₹{Math.max(0, finalTotal)}</span>
+              <span className="text-2xl font-mono text-foreground">₹{finalTotal}</span>
             </div>
 
-            <button onClick={handleCheckout} className="w-full bg-accent text-black py-4 font-black uppercase hover:bg-foreground transition-all tracking-widest">
+            <button onClick={handleCheckout} className="w-full bg-accent text-black py-4 font-black uppercase hover:bg-foreground hover:text-void transition-all tracking-widest">
               {user ? "Proceed to Checkout" : "Login to Checkout"}
             </button>
           </div>

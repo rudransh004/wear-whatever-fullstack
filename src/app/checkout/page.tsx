@@ -2,34 +2,29 @@
 
 import { useCart } from "../../lib/store";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import { computeTotals } from "../../lib/pricing";
 
 export default function CheckoutPage() {
-  const { items, appliedCoupon, clearCart } = useCart();
-  const router = useRouter();
+  const { items, appliedCoupon } = useCart();
   const [loading, setLoading] = useState(false);
-  
-  // MATCHING THE CART MATH EXACTLY
-  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const deliveryFee = subtotal > 0 && subtotal < 1499 ? 50 : 0;
-  
-  let discountAmount = 0;
-  if (appliedCoupon) {
-    if (appliedCoupon.type === "PERCENTAGE") {
-      discountAmount = (subtotal * appliedCoupon.value) / 100;
-    } else {
-      discountAmount = appliedCoupon.value;
-    }
-  }
-  
-  const finalTotal = Math.max(0, subtotal + deliveryFee - discountAmount);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  // PayU's failure callback sends customers back here with ?error=payment_failed
+  const returnedFromFailedPayment = useSearchParams().get("error") === "payment_failed";
+
+  // Same math as the cart drawer and the checkout API (lib/pricing.ts)
+  const { subtotal, deliveryFee, discount: discountAmount, total: finalTotal, couponApplies } = computeTotals(
+    items.reduce((acc, item) => acc + item.price * item.quantity, 0),
+    appliedCoupon
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (items.length === 0) return;
     
     setLoading(true);
+    setSubmitError(null);
 
     const formData = new FormData(e.currentTarget);
     const orderData = {
@@ -72,27 +67,21 @@ export default function CheckoutPage() {
           }
         }
 
-        // 3. Clear cart (optional, but good practice right before handoff)
-        clearCart(); 
-
-        // 4. Attach to body and execute the redirect
-        document.body.appendChild(form);
-        form.submit(); 
-        /* console.log("PayU URL:", data.payuUrl);
-        console.log("Payment data:", data.paymentData);
-
+        // 3. Attach to body and execute the redirect.
+        // The cart is NOT cleared here: if the customer cancels or the payment fails they come back
+        // with their cart and coupon intact. It is cleared on /order-success once payment is verified.
         document.body.appendChild(form);
         form.submit();
-        console.log("submit() called"); */
-        
+
       } else {
         throw new Error(data.error || "Failed to generate payment session");
       }
     } catch (error) {
       console.error("Checkout failed", error);
-      alert("Payment Gateway Error. Please try again.");
+      // Show the server's reason (e.g. quantity limit, product removed) instead of a generic alert
+      setSubmitError(error instanceof Error && error.message ? error.message : "Payment Gateway Error. Please try again.");
       setLoading(false); // Only reset loading if it fails, otherwise let it redirect
-    } 
+    }
   };
 
   return (
@@ -105,13 +94,24 @@ export default function CheckoutPage() {
             Shipping <span className="text-ink-700">Information</span>
           </h1>
           
+          {returnedFromFailedPayment && !submitError && (
+            <div role="alert" className="border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 p-4 font-mono text-xs leading-relaxed">
+              Your payment didn&apos;t go through and no money was taken. Your bag is saved, so you can try again.
+            </div>
+          )}
+          {submitError && (
+            <div role="alert" className="border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 p-4 font-mono text-xs leading-relaxed">
+              {submitError}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <input name="name" required placeholder="FULL NAME" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
             <input name="email" type="email" required placeholder="EMAIL ADDRESS" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
             <input name="phone" type="tel" required minLength={10} maxLength={10} placeholder="PHONE NUMBER (10 DIGITS)" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all uppercase" />
             <textarea name="address" required placeholder="COMPLETE SHIPPING ADDRESS" className="w-full bg-ink-950 border border-foreground/10 p-4 text-foreground font-mono focus:border-accent-ink outline-none transition-all h-32 uppercase" />
             
-            <button type="submit" disabled={loading || items.length === 0} className="w-full bg-accent text-black py-5 font-black uppercase tracking-widest hover:bg-foreground transition-all disabled:opacity-50 mt-4">
+            <button type="submit" disabled={loading || items.length === 0} className="w-full bg-accent text-black py-5 font-black uppercase tracking-widest hover:bg-foreground hover:text-void transition-all disabled:opacity-50 mt-4">
               {loading ? "INITIALIZING SECURE GATEWAY..." : `PAY SECURELY ₹${finalTotal}`}
             </button>
           </form>
@@ -149,11 +149,16 @@ export default function CheckoutPage() {
               <span>Delivery Fee</span>
               <span>{deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</span>
             </div>
-            {appliedCoupon && (
-              <div className="flex justify-between text-green-500">
+            {appliedCoupon && couponApplies && (
+              <div className="flex justify-between text-green-600 dark:text-green-500">
                 <span>Discount ({appliedCoupon.code})</span>
-                <span>-₹{Math.round(discountAmount)}</span>
+                <span>-₹{discountAmount}</span>
               </div>
+            )}
+            {appliedCoupon && !couponApplies && (
+              <p className="text-orange-600 dark:text-orange-400 text-[10px] uppercase">
+                {appliedCoupon.code} needs a subtotal of ₹{appliedCoupon.minCartValue}; it won&apos;t be applied.
+              </p>
             )}
           </div>
 

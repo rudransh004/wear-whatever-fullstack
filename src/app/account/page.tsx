@@ -7,6 +7,7 @@ import { prisma } from "../../lib/prisma";
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Package, MapPin, LogOut, ArrowRight, Clock, Fingerprint, Mail, HelpCircle } from "lucide-react";
+import OrderStatusBadge from "../../components/OrderStatusBadge";
 
 // Import the hydrator component
 import WishlistHydrator from "../../components/WishlistHydrator";
@@ -194,13 +195,7 @@ export default async function AccountPage() {
                       {/* Right: Status, Total & Actions */}
                       <div className="flex flex-row xl:flex-col items-center xl:items-end justify-between xl:justify-center border-t xl:border-t-0 xl:border-l border-foreground/10 pt-4 xl:pt-0 xl:pl-8 shrink-0 gap-4">
                         <div className="text-left xl:text-right">
-                          <p className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 mb-2 inline-block border ${
-                            order.status.toLowerCase().includes('delivered') ? 'text-green-500 border-green-500/30 bg-green-500/10' : 
-                            order.status.toLowerCase().includes('processing') ? 'text-accent-ink border-accent-ink/30 bg-accent/10' : 
-                            'text-blue-500 border-blue-500/30 bg-blue-500/10'
-                          }`}>
-                            {order.status}
-                          </p>
+                          <OrderStatusBadge status={order.status} className="inline-block mb-2" />
                           <p className="text-foreground font-mono text-xl font-bold">₹{order.totalAmount.toFixed(2)}</p>
                         </div>
                         

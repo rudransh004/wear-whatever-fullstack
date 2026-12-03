@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '../../utils/supabase/server'
 import { prisma } from "../../lib/prisma"
+import { ensureDbUser } from "../../lib/users"
 
 // 1. Classic Password Login
 export async function loginWithPassword(formData: FormData) {
@@ -11,11 +12,14 @@ export async function loginWithPassword(formData: FormData) {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 
   if (error) {
     redirect(`/login?error=${encodeURIComponent(error.message)}`)
   }
+
+  // Password logins never created the Prisma User row before (only sign-up / OAuth did).
+  if (data.user) await ensureDbUser(data.user)
 
   revalidatePath('/', 'layout')
   redirect('/account')

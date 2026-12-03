@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "../../../../lib/prisma";
 import crypto from "crypto";
 import { safeEqual } from "../../../../lib/security";
+import { AWAITING_PAYMENT, ORDER_STATUS } from "../../../../lib/orders";
 
 export async function POST(req: Request) {
   try {
@@ -25,7 +26,8 @@ export async function POST(req: Request) {
     const verified = await verification.json();
     const order = await prisma.order.findUnique({ where: { id: orderId }, select: { totalAmount: true } });
     if (!order || verified.order_status !== "PAID" || Number(verified.order_amount) !== order.totalAmount) return NextResponse.json({ error: "Payment verification failed" }, { status: 400 });
-    await prisma.order.update({ where: { id: orderId }, data: { status: "PAID" } });
+    // Only orders still awaiting payment move to PAID (replays can't reset shipped/delivered orders)
+    await prisma.order.updateMany({ where: { id: orderId, status: { in: AWAITING_PAYMENT } }, data: { status: ORDER_STATUS.PAID } });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Cashfree webhook rejected", error);

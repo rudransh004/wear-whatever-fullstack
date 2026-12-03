@@ -1,18 +1,26 @@
 import { prisma } from "../../lib/prisma";
 import StatusUpdateButton from "../../components/StatusUpdateButton";
 import DeleteOrderButton from "../../components/DeleteOrderButton";
+import OrderStatusBadge from "../../components/OrderStatusBadge";
 import { DollarSign, PackageOpen, TrendingUp } from "lucide-react";
+import { NEEDS_SHIPPING, REVENUE_STATUSES } from "../../lib/orders";
 
 export default async function AdminDashboard() {
-  const orders = await prisma.order.findMany({
-    include: { items: true },
-    orderBy: { createdAt: "desc" },
-    take: 10
-  });
+  // Stats cover ALL orders (the table below still shows the latest 10)
+  const [orders, revenue, totalOrders, pendingOrders] = await Promise.all([
+    prisma.order.findMany({
+      include: { items: true },
+      orderBy: { createdAt: "desc" },
+      take: 10
+    }),
+    // Revenue = money actually received (PAID / Shipped / Delivered); unpaid and failed orders excluded
+    prisma.order.aggregate({ _sum: { totalAmount: true }, where: { status: { in: REVENUE_STATUSES } } }),
+    prisma.order.count(),
+    // Orders waiting to be shipped (paid, plus legacy "Processing")
+    prisma.order.count({ where: { status: { in: NEEDS_SHIPPING } } }),
+  ]);
 
-  const totalRevenue = orders.reduce((acc, order) => acc + order.totalAmount, 0);
-  const totalOrders = orders.length;
-  const pendingOrders = orders.filter(o => o.status.toLowerCase().includes("processing")).length;
+  const totalRevenue = revenue._sum.totalAmount ?? 0;
 
   return (
     <div className="max-w-7xl mx-auto space-y-10 pb-20">
@@ -64,9 +72,7 @@ export default async function AdminDashboard() {
                   <td className="p-4 text-foreground uppercase text-xs font-bold">{order.customerName}</td>
                   <td className="p-4 text-accent-ink font-bold">₹{order.totalAmount.toFixed(2)}</td>
                   <td className="p-4">
-                    <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-1 border border-ink-700 bg-ink-900 text-foreground">
-                      {order.status}
-                    </span>
+                    <OrderStatusBadge status={order.status} />
                   </td>
                   <td className="p-4 flex items-center justify-end gap-3 opacity-50 group-hover:opacity-100">
                     <StatusUpdateButton orderId={order.id} currentStatus={order.status} />

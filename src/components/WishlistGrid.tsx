@@ -25,7 +25,7 @@ export default function WishlistGrid({ initialProducts }: { initialProducts: any
         <p className="text-ink-500 font-mono text-xs uppercase mb-8 max-w-sm mx-auto leading-relaxed">
           You have not saved any assets yet. Explore the current drop to curate your collection.
         </p>
-        <Link href="/#shop" className="group flex items-center justify-center gap-2 bg-accent text-black px-8 py-4 font-mono text-xs font-black uppercase tracking-widest hover:bg-foreground transition-all shadow-[0_0_20px_rgba(240,200,8,0.1)]">
+        <Link href="/#shop" className="group flex items-center justify-center gap-2 bg-accent text-black px-8 py-4 font-mono text-xs font-black uppercase tracking-widest hover:bg-foreground hover:text-void transition-all shadow-[0_0_20px_rgba(240,200,8,0.1)]">
           <Sparkles className="w-4 h-4" /> Explore Catalog
         </Link>
       </div>

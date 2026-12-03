@@ -84,9 +84,9 @@ export default function ProductActions({ product }: { product: any }) {
       {/* Primary Conversion Trigger */}
       <button
         onClick={handleAddToCart}
-        className="w-full bg-accent hover:bg-foreground text-black py-5 font-mono text-sm font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 shadow-[0_0_30px_rgba(240,200,8,0.15)] hover:shadow-[0_0_40px_rgba(240,200,8,0.3)]"
+        className="w-full bg-accent hover:bg-foreground hover:text-void text-black py-5 font-mono text-sm font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 shadow-[0_0_30px_rgba(240,200,8,0.15)] hover:shadow-[0_0_40px_rgba(240,200,8,0.3)]"
       >
-        <ShoppingBag className="w-5 h-5 fill-black" />
+        <ShoppingBag className="w-5 h-5 fill-current" />
         {selectedSize ? `Deploy to Cart (${quantity})` : "Select Size to Deploy"}
       </button>
 

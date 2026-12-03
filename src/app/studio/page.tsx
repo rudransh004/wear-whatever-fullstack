@@ -191,7 +191,7 @@ export default function StudioPage() {
                 </button>
                 <button 
                   onClick={applyEditAndProceed} 
-                  className="py-4 bg-accent text-black font-bold uppercase tracking-widest rounded-md font-mono text-sm hover:bg-foreground transition-colors"
+                  className="py-4 bg-accent text-black font-bold uppercase tracking-widest rounded-md font-mono text-sm hover:bg-foreground hover:text-void transition-colors"
                 >
                   Confirm & Proceed →
                 </button>
@@ -309,7 +309,7 @@ export default function StudioPage() {
               </div>
 
               {/* Checkout Block */}
-              <div className="bg-accent text-black p-6 rounded-xl mt-4 flex items-center justify-between hover:bg-foreground transition-colors cursor-pointer shadow-[0_0_30px_rgba(240,200,8,0.2)]">
+              <div className="bg-accent text-black p-6 rounded-xl mt-4 flex items-center justify-between hover:bg-foreground hover:text-void transition-colors cursor-pointer shadow-[0_0_30px_rgba(240,200,8,0.2)]">
                 <div>
                   <p className="text-2xl font-black font-mono">₹2,499</p>
                   <p className="text-xs font-bold font-mono tracking-widest mt-1">1-OF-1 CUSTOM PIECE</p>

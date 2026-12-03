@@ -132,7 +132,7 @@ export default function HeroSlider() {
                 <p className="mt-6 text-ink-400 font-mono text-sm max-w-md leading-relaxed">{slide.subtext}</p>
 
                 <div className="flex flex-wrap items-center gap-4 mt-8">
-                  <Link href={slide.cta1Link} className="px-8 py-4 bg-accent hover:bg-foreground text-black font-mono text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                  <Link href={slide.cta1Link} className="px-8 py-4 bg-accent hover:bg-foreground hover:text-void text-black font-mono text-xs font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 fill-black" /> {slide.cta1Text}
                   </Link>
                   <Link href={slide.cta2Link} className="px-8 py-4 bg-foreground/5 hover:bg-foreground/10 text-foreground border border-foreground/20 font-mono text-xs font-bold uppercase tracking-widest backdrop-blur-md transition-all active:scale-95">

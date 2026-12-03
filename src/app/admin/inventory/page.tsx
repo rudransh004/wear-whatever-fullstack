@@ -13,7 +13,7 @@ export default async function AdminInventoryPage() {
           <h2 className="text-4xl font-black uppercase italic tracking-tighter text-foreground">Database Core</h2>
           <p className="font-mono text-xs text-ink-500 uppercase tracking-widest mt-1">Live Product Inventory</p>
         </div>
-        <button className="bg-accent text-black px-6 py-3 font-mono text-xs font-black uppercase tracking-widest hover:bg-foreground transition-colors">
+        <button className="bg-accent text-black px-6 py-3 font-mono text-xs font-black uppercase tracking-widest hover:bg-foreground hover:text-void transition-colors">
           + Add Item
         </button>
       </div>

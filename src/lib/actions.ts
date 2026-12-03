@@ -4,6 +4,8 @@ import { prisma } from "../lib/prisma";
 import { revalidatePath } from "next/cache";
 import { createClient } from "../utils/supabase/server";
 import { requireAdmin } from "./admin-auth";
+import { ensureDbUser } from "./users";
+import { nextFulfilmentStatus } from "./orders";
 
 /**
  * Fetches a single order by its ID for the tracking page.
@@ -27,19 +29,26 @@ export async function getOrderById(orderId: string) {
 }
 
 /**
- * Updates the status of an order (e.g., Processing -> Shipped).
- * Triggers a revalidation of the admin dashboard.
+ * Moves an order one step along fulfilment (PAID/legacy Processing -> Shipped -> Delivered).
+ * Only the next valid step is accepted (see lib/orders.ts); unpaid or failed orders can't be shipped.
  */
 export async function updateOrderStatus(orderId: string, newStatus: string) {
   await requireAdmin();
+  const order = await prisma.order.findUnique({ where: { id: orderId }, select: { status: true } });
+  if (!order) throw new Error("Order not found");
+  if (nextFulfilmentStatus(order.status) !== newStatus) {
+    throw new Error(`Invalid status change: ${order.status} -> ${newStatus}`);
+  }
   try {
-    await prisma.order.update({
-      where: { id: orderId },
+    // Conditional update: if someone else changed it meanwhile, nothing happens
+    await prisma.order.updateMany({
+      where: { id: orderId, status: order.status },
       data: { status: newStatus },
     });
-    
-    // Refresh the admin page data immediately
-    revalidatePath("/admin"); 
+
+    // Refresh the admin pages immediately
+    revalidatePath("/admin");
+    revalidatePath("/admin/orders");
     return { success: true };
   } catch (error) {
     console.error("Update Error:", error);
@@ -64,8 +73,9 @@ export async function deleteOrder(orderId: string) {
       where: { id: orderId },
     });
 
-    // 3. Refresh the admin dashboard
+    // 3. Refresh the admin pages
     revalidatePath("/admin");
+    revalidatePath("/admin/orders");
     return { success: true };
   } catch (error) {
     console.error("Delete Error:", error);
@@ -78,6 +88,9 @@ export async function toggleWishlist(userId: string, productId: string) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user || user.id !== userId) return { error: "UNAUTHORIZED" };
+    if (typeof productId !== "string" || !productId) return { error: "FAIL" };
+    // Wishlist.userId references User: make sure the row exists
+    await ensureDbUser(user);
     // Check if it already exists
     const existing = await prisma.wishlist.findUnique({
       where: {
