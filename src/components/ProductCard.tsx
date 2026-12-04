@@ -91,13 +91,13 @@ export default function ProductCard({ product }: ProductProps) {
           <div className={`absolute inset-0 flex items-center justify-between px-2 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
             <button 
               onClick={prevImage}
-              className="w-8 h-8 flex items-center justify-center bg-void/40 backdrop-blur-md text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
+              className="w-8 h-8 flex items-center justify-center bg-void/60 text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
             >
               <ChevronLeft size={18} />
             </button>
             <button 
               onClick={nextImage}
-              className="w-8 h-8 flex items-center justify-center bg-void/40 backdrop-blur-md text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
+              className="w-8 h-8 flex items-center justify-center bg-void/60 text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
             >
               <ChevronRight size={18} />
             </button>

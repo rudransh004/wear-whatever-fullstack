@@ -68,7 +68,7 @@ export default function Navbar() {
 
   return (
     // UPDATED: Dynamic background and borders based on theme
-    <nav className="fixed top-0 w-full z-50 bg-void/90 backdrop-blur-md border-b border-foreground/10 transition-colors duration-500">
+    <nav className="fixed top-0 w-full z-50 bg-void/95 border-b border-foreground/10 transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
           
