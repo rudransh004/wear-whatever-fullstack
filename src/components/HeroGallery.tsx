@@ -15,56 +15,56 @@ gsap.registerPlugin(ScrollTrigger);
 const galleryData = [
   // 0: Supreme Edition (Red/Black/Streetwear)
   [
-    'https://images.pexels.com/photos/11931375/pexels-photo-11931375.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/8851061/pexels-photo-8851061.png?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/14666449/pexels-photo-14666449.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/14666367/pexels-photo-14666367.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/16407095/pexels-photo-16407095/free-photo-of-young-woman-posing-on-the-roof-terrace.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/23525802/pexels-photo-23525802/free-photo-of-a-woman-in-the-forest.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/3053824/pexels-photo-3053824.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/8919877/pexels-photo-8919877.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/35554739/pexels-photo-35554739/free-photo-of-young-woman-posing-in-graphic-t-shirt.jpeg?auto=compress&w=1260&h=750&dpr=2',
+    'https://images.pexels.com/photos/11931375/pexels-photo-11931375.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/8851061/pexels-photo-8851061.png?auto=compress&w=900',
+    'https://images.pexels.com/photos/14666449/pexels-photo-14666449.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/14666367/pexels-photo-14666367.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/16407095/pexels-photo-16407095/free-photo-of-young-woman-posing-on-the-roof-terrace.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/23525802/pexels-photo-23525802/free-photo-of-a-woman-in-the-forest.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/3053824/pexels-photo-3053824.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/8919877/pexels-photo-8919877.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/35554739/pexels-photo-35554739/free-photo-of-young-woman-posing-in-graphic-t-shirt.jpeg?auto=compress&w=900',
   ],
   // 1: Quiet Luxury (Black/White/Minimalist)
   [
-    'https://images.pexels.com/photos/30669244/pexels-photo-30669244/free-photo-of-casual-relaxation-in-modern-lounge-setting.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/30669247/pexels-photo-30669247/free-photo-of-young-man-descending-stairs-with-modern-streetwear.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/3751391/pexels-photo-3751391.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/33886374/pexels-photo-33886374/free-photo-of-stylish-man-posing-by-vintage-rusted-car-outdoors.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/16122161/pexels-photo-16122161/free-photo-of-back-view-of-a-young-woman-in-a-casual-trendy-outfit-walking-in-a-palace.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/29793997/pexels-photo-29793997/free-photo-of-man-leaning-against-luxury-car-in-scenic-setting.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/20159740/pexels-photo-20159740/free-photo-of-man-in-hat-sitting-with-smartphone.jpeg?auto=compress&w=1260&h=750&dpr=2',
+    'https://images.pexels.com/photos/30669244/pexels-photo-30669244/free-photo-of-casual-relaxation-in-modern-lounge-setting.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/30669247/pexels-photo-30669247/free-photo-of-young-man-descending-stairs-with-modern-streetwear.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/3751391/pexels-photo-3751391.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/33886374/pexels-photo-33886374/free-photo-of-stylish-man-posing-by-vintage-rusted-car-outdoors.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/16122161/pexels-photo-16122161/free-photo-of-back-view-of-a-young-woman-in-a-casual-trendy-outfit-walking-in-a-palace.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/29793997/pexels-photo-29793997/free-photo-of-man-leaning-against-luxury-car-in-scenic-setting.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/20159740/pexels-photo-20159740/free-photo-of-man-in-hat-sitting-with-smartphone.jpeg?auto=compress&w=900',
   ],
   // 2: Urban Eclipse (Yellow/Black/Heavyweight)
   [
-    'https://images.pexels.com/photos/36220108/pexels-photo-36220108/free-photo-of-street-style-portrait-with-urban-background.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/36220107/pexels-photo-36220107/free-photo-of-young-woman-posing-outdoors-with-industrial-background.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/9449331/pexels-photo-9449331.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/17894191/pexels-photo-17894191/free-photo-of-man-in-black-t-shirt-with-print-and-cargo-jeans.png?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/2451200/pexels-photo-2451200.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/9431247/pexels-photo-9431247.png?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/18739741/pexels-photo-18739741/free-photo-of-young-boy-by-the-lake-in-forest.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/22042324/pexels-photo-22042324/free-photo-of-young-woman-in-a-white-t-shirt-and-trainers.jpeg?auto=compress&w=1260&h=750&dpr=2',
+    'https://images.pexels.com/photos/36220108/pexels-photo-36220108/free-photo-of-street-style-portrait-with-urban-background.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/36220107/pexels-photo-36220107/free-photo-of-young-woman-posing-outdoors-with-industrial-background.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/9449331/pexels-photo-9449331.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/17894191/pexels-photo-17894191/free-photo-of-man-in-black-t-shirt-with-print-and-cargo-jeans.png?auto=compress&w=900',
+    'https://images.pexels.com/photos/2451200/pexels-photo-2451200.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/9431247/pexels-photo-9431247.png?auto=compress&w=900',
+    'https://images.pexels.com/photos/18739741/pexels-photo-18739741/free-photo-of-young-boy-by-the-lake-in-forest.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/22042324/pexels-photo-22042324/free-photo-of-young-woman-in-a-white-t-shirt-and-trainers.jpeg?auto=compress&w=900',
   ],
   // 3: Acid & Edge (Neon/Avant Garde/Experimental)
   [
-    'https://images.pexels.com/photos/22042324/pexels-photo-22042324/free-photo-of-young-woman-in-a-white-t-shirt-and-trainers.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/7043977/pexels-photo-7043977.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/35554735/pexels-photo-35554735/free-photo-of-stylish-woman-posing-in-urban-art-setting.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/14132707/pexels-photo-14132707.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/29665494/pexels-photo-29665494/free-photo-of-young-woman-in-autumn-forest-at-night.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/29657657/pexels-photo-29657657/free-photo-of-young-woman-posing-with-music-band-t-shirt-outdoors.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/36542693/pexels-photo-36542693/free-photo-of-edgy-urban-fashion-portrait-against-graffiti.jpeg?auto=compress&w=1260&h=750&dpr=2',
+    'https://images.pexels.com/photos/22042324/pexels-photo-22042324/free-photo-of-young-woman-in-a-white-t-shirt-and-trainers.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/7043977/pexels-photo-7043977.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/35554735/pexels-photo-35554735/free-photo-of-stylish-woman-posing-in-urban-art-setting.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/14132707/pexels-photo-14132707.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/29665494/pexels-photo-29665494/free-photo-of-young-woman-in-autumn-forest-at-night.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/29657657/pexels-photo-29657657/free-photo-of-young-woman-posing-with-music-band-t-shirt-outdoors.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/36542693/pexels-photo-36542693/free-photo-of-edgy-urban-fashion-portrait-against-graffiti.jpeg?auto=compress&w=900',
   ],
   // 4: Cyber sport
   [
-    'https://images.pexels.com/photos/30724930/pexels-photo-30724930/free-photo-of-casual-outdoor-scene-with-young-man-by-tree.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/11871934/pexels-photo-11871934.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/11871921/pexels-photo-11871921.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/4845238/pexels-photo-4845238.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/5470204/pexels-photo-5470204.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/17206404/pexels-photo-17206404/free-photo-of-young-man-standing-with-a-ball-on-basketball-court.jpeg?auto=compress&w=1260&h=750&dpr=2',
-    'https://images.pexels.com/photos/9634914/pexels-photo-9634914.jpeg?auto=compress&w=1260&h=750&dpr=2',
+    'https://images.pexels.com/photos/30724930/pexels-photo-30724930/free-photo-of-casual-outdoor-scene-with-young-man-by-tree.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/11871934/pexels-photo-11871934.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/11871921/pexels-photo-11871921.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/4845238/pexels-photo-4845238.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/5470204/pexels-photo-5470204.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/17206404/pexels-photo-17206404/free-photo-of-young-man-standing-with-a-ball-on-basketball-court.jpeg?auto=compress&w=900',
+    'https://images.pexels.com/photos/9634914/pexels-photo-9634914.jpeg?auto=compress&w=900',
   ],
   // 5: Off Duty Contour
   [
@@ -290,7 +290,7 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
         {isMounted && particles.map((p, i) => (
           <div
             key={`dust-${i}`}
-            className="hero-dust absolute rounded-full pointer-events-none mix-blend-screen"
+            className="hero-dust absolute rounded-full pointer-events-none"
             style={{
               width: p.w + 'px',
               height: p.h + 'px',
@@ -309,7 +309,7 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
         <motion.div 
           animate={{ background: `radial-gradient(circle, ${light.keyLight} 0%, transparent 60%)` }}
           transition={{ duration: 1.5 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[80vh] opacity-30 mix-blend-screen pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[80vh] opacity-30 pointer-events-none"
         />
 
       </motion.div>

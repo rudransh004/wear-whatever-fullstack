@@ -363,9 +363,10 @@ export default function StudioPage() {
               
               {/* Layer 0: Animated Studio Background Orbs */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                <div className="absolute top-[5%] left-[5%] w-[350px] h-[350px] bg-accent opacity-[0.15] rounded-full filter blur-[90px] animate-blob"></div>
-                <div className="absolute bottom-[5%] right-[5%] w-[350px] h-[350px] bg-[#9381ff] opacity-[0.15] rounded-full filter blur-[90px] animate-blob animation-delay-2000"></div>
-                <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] bg-[#00f0ff] opacity-[0.1] rounded-full filter blur-[90px] animate-blob animation-delay-4000"></div>
+                {/* Soft radial gradients instead of blur(90px): same glow, but the GPU no longer re-blurs 3 large layers every frame */}
+                <div className="absolute top-[5%] left-[5%] -m-[90px] w-[530px] h-[530px] opacity-[0.15] animate-blob bg-[radial-gradient(closest-side,var(--color-accent),transparent)]"></div>
+                <div className="absolute bottom-[5%] right-[5%] -m-[90px] w-[530px] h-[530px] opacity-[0.15] animate-blob animation-delay-2000 bg-[radial-gradient(closest-side,#9381ff,transparent)]"></div>
+                <div className="absolute top-[40%] left-[30%] -m-[90px] w-[480px] h-[480px] opacity-[0.1] animate-blob animation-delay-4000 bg-[radial-gradient(closest-side,#00f0ff,transparent)]"></div>
               </div>
 
               {/* Bounding Box: Ensures the shirt perfectly scales inside the 4:5 card */}
