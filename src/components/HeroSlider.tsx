@@ -87,7 +87,9 @@ export default function HeroSlider() {
   return (
     <div 
       id="hero"
-      className="dark relative w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-7rem)] bg-background overflow-hidden select-none font-sans"
+      // All slides share one grid cell, so the hero is at least one screen tall but grows to fit the
+      // tallest slide's text instead of clipping it under the ribbon on short (laptop) viewports.
+      className="dark relative grid w-full min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-7rem)] bg-background overflow-hidden select-none font-sans"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -96,8 +98,9 @@ export default function HeroSlider() {
         return (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'
+            aria-hidden={!isActive}
+            className={`relative [grid-area:1/1] transition-opacity duration-1000 ease-in-out ${
+              isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
             <picture className="absolute inset-0 z-0">
@@ -115,7 +118,7 @@ export default function HeroSlider() {
 
             <div className="absolute inset-0 bg-gradient-to-t from-background via-void/30 to-transparent z-10" />
 
-            <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-end pb-16 md:pb-24">
+            <div className="relative z-20 h-full w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-end pt-10 md:pt-12 pb-16 md:pb-24">
               <div className="max-w-xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-foreground/5 border border-foreground/10 mb-4">
                   <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-ink-300">{slide.badge}</span>
