@@ -118,22 +118,24 @@ export default function StudioPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-['DM_Sans'] overflow-x-hidden pt-24 pb-24">
+    <div className="min-h-screen bg-background text-foreground font-[family-name:var(--font-dm-sans)] overflow-x-hidden pt-24 pb-24">
+      {/* "Newsflash BB" display font for the heading (React hoists this into <head>, loaded once) */}
+      <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/newsflash-bb" precedence="default" />
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         
         {/* ================= LEFT COLUMN: CONTROLS ================= */}
         <div className="flex flex-col sticky top-24">
-          <span className="font-mono text-sm tracking-[0.2em] text-[#f0c808] uppercase mb-4 block">
+          <span className="font-mono text-sm tracking-[0.2em] text-accent-ink uppercase mb-4 block">
             [ MODULE 01: CREATOR ]
           </span>
-          <h1 className="text-[clamp(3rem,5vw,5rem)] leading-[0.9] font-['Newsflash_BB'] uppercase text-white mb-6">
+          <h1 className="text-[clamp(3rem,5vw,5rem)] leading-[0.9] font-['Newsflash_BB'] uppercase text-foreground mb-6">
             Design<br />The Void
           </h1>
           
           {/* ----- STEP 1: GENERATION CONTROLS ----- */}
           {step === 1 && (
             <form onSubmit={handleGenerate} className="flex flex-col gap-6 mb-10 animate-fade-in">
-              <p className="text-lg text-white/70 mb-4 max-w-md">
+              <p className="text-lg text-foreground/70 mb-4 max-w-md">
                 Input your concept. Our neural engine will generate a hyper-detailed, brutalist graphic.
               </p>
               <div className="relative">
@@ -141,7 +143,7 @@ export default function StudioPage() {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="E.g., A cyber-punk barcode matrix melting into an industrial skull..."
-                  className="w-full bg-black/50 border border-white/20 rounded-xl p-6 text-white placeholder:text-white/30 focus:outline-none focus:border-[#f0c808] transition-colors resize-none h-32 font-mono text-sm"
+                  className="w-full bg-void/50 border border-foreground/20 rounded-xl p-6 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-accent-ink transition-colors resize-none h-32 font-mono text-sm"
                 />
                 <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
               </div>
@@ -151,8 +153,8 @@ export default function StudioPage() {
                 disabled={isGenerating || !prompt}
                 className={`w-full py-4 uppercase font-bold tracking-widest text-sm rounded-xl transition-all ${
                   isGenerating 
-                    ? "bg-white/10 text-white/50 cursor-not-allowed" 
-                    : "bg-white text-black hover:bg-[#f0c808] hover:text-black"
+                    ? "bg-foreground/10 text-foreground/50 cursor-not-allowed" 
+                    : "bg-foreground text-void hover:bg-accent hover:text-black"
                 }`}
               >
                 {isGenerating ? "INITIALIZING SEQUENCE..." : "GENERATE CONCEPT"}
@@ -162,22 +164,22 @@ export default function StudioPage() {
 
           {/* ----- STEP 2: THE STUDIO EDITOR ----- */}
           {step === 2 && generatedImage && (
-            <div className="flex flex-col gap-6 animate-fade-in border-t border-white/10 pt-8 mt-4">
-              <h3 className="text-xl font-bold font-mono text-[#f0c808] uppercase">Studio Editor</h3>
-              <p className="text-sm text-gray-400 font-mono mb-2">Drag the edges of the image on the right to crop out unwanted areas.</p>
+            <div className="flex flex-col gap-6 animate-fade-in border-t border-foreground/10 pt-8 mt-4">
+              <h3 className="text-xl font-bold font-mono text-accent-ink uppercase">Studio Editor</h3>
+              <p className="text-sm text-ink-400 font-mono mb-2">Drag the edges of the image on the right to crop out unwanted areas.</p>
               
-              <div className="bg-[#111] p-5 rounded-xl border border-white/5 space-y-4 shadow-inner">
+              <div className="bg-surface p-5 rounded-xl border border-foreground/5 space-y-4 shadow-inner">
                 {/* BG Removal Toggle - DUMMY UI */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase block">Remove Background</label>
-                    <span className="text-xs text-gray-500 font-mono">Blends white pixels into the fabric.</span>
+                    <label className="text-xs font-mono tracking-widest text-accent-ink uppercase block">Remove Background</label>
+                    <span className="text-xs text-ink-500 font-mono">Blends white pixels into the fabric.</span>
                   </div>
                   <button 
                     onClick={() => setApplyBgRemoval(!applyBgRemoval)}
-                    className={`w-12 h-6 rounded-full p-1 transition-colors ${applyBgRemoval ? 'bg-[#f0c808]' : 'bg-gray-700'}`}
+                    className={`w-12 h-6 rounded-full p-1 transition-colors ${applyBgRemoval ? 'bg-accent' : 'bg-ink-700'}`}
                   >
-                    <div className={`w-4 h-4 bg-white rounded-full transition-transform ${applyBgRemoval ? 'translate-x-6' : 'translate-x-0'}`}></div>
+                    <div className={`w-4 h-4 bg-foreground rounded-full transition-transform ${applyBgRemoval ? 'translate-x-6' : 'translate-x-0'}`}></div>
                   </button>
                 </div>
               </div>
@@ -185,13 +187,13 @@ export default function StudioPage() {
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <button 
                   onClick={handleUndo} 
-                  className="py-4 border border-white/20 rounded-md font-mono text-sm uppercase tracking-widest hover:bg-white/5 transition-colors"
+                  className="py-4 border border-foreground/20 rounded-md font-mono text-sm uppercase tracking-widest hover:bg-foreground/5 transition-colors"
                 >
                   Reset / Undo
                 </button>
                 <button 
                   onClick={applyEditAndProceed} 
-                  className="py-4 bg-[#f0c808] text-black font-bold uppercase tracking-widest rounded-md font-mono text-sm hover:bg-white transition-colors"
+                  className="py-4 bg-accent text-black font-bold uppercase tracking-widest rounded-md font-mono text-sm hover:bg-foreground hover:text-void transition-colors"
                 >
                   Confirm & Proceed →
                 </button>
@@ -201,21 +203,21 @@ export default function StudioPage() {
 
           {/* ----- STEP 3: E-COMMERCE CONFIGURATOR ----- */}
           {step === 3 && croppedImage && (
-            <div className="flex flex-col gap-8 animate-fade-in border-t border-white/10 pt-8 mt-4 h-[65vh] overflow-y-auto pr-4 custom-scrollbar">
+            <div className="flex flex-col gap-8 animate-fade-in border-t border-foreground/10 pt-8 mt-4 h-[65vh] overflow-y-auto pr-4 custom-scrollbar">
               <button 
                 onClick={() => setStep(2)}
-                className="self-start text-xs font-mono text-gray-400 hover:text-white transition-colors flex items-center gap-2"
+                className="self-start text-xs font-mono text-ink-400 hover:text-foreground transition-colors flex items-center gap-2"
               >
                 <span>←</span> BACK TO EDITOR
               </button>
               
               {/* Garment Selection */}
               <div>
-                <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase mb-3 block">1. Select Garment</label>
+                <label className="text-xs font-mono tracking-widest text-accent-ink uppercase mb-3 block">1. Select Garment</label>
                 <select 
                   value={garmentType} 
                   onChange={(e) => setGarmentType(e.target.value)}
-                  className="w-full bg-black border border-white/20 text-white p-4 rounded-md font-mono text-sm focus:border-[#f0c808] outline-none"
+                  className="w-full bg-void border border-foreground/20 text-foreground p-4 rounded-md font-mono text-sm focus:border-accent-ink outline-none"
                 >
                   <option>Premium Polo</option>
                   <option>Heavyweight Tee</option>
@@ -225,38 +227,38 @@ export default function StudioPage() {
 
               {/* Color Selection */}
               <div>
-                <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase mb-3 block">2. Garment Dye</label>
+                <label className="text-xs font-mono tracking-widest text-accent-ink uppercase mb-3 block">2. Garment Dye</label>
                 <div className="flex flex-wrap gap-3">
                   {colorPalette.map((color) => (
                     <button
                       key={color.hex}
                       onClick={() => setGarmentColor(color.hex)}
-                      className={`w-12 h-12 rounded-full border-2 transition-all duration-300 ${garmentColor === color.hex ? 'border-white scale-110 shadow-[0_0_15px_rgba(255,255,255,0.3)]' : 'border-transparent hover:scale-105'}`}
+                      className={`w-12 h-12 rounded-full border-2 transition-all duration-300 ${garmentColor === color.hex ? 'border-foreground scale-110 shadow-[0_0_15px_rgba(255,255,255,0.3)]' : 'border-transparent hover:scale-105'}`}
                       style={{ backgroundColor: color.hex }}
                       title={color.name}
                     />
                   ))}
                 </div>
-                <p className="text-xs text-gray-500 font-mono mt-2 uppercase">{colorPalette.find(c => c.hex === garmentColor)?.name}</p>
+                <p className="text-xs text-ink-500 font-mono mt-2 uppercase">{colorPalette.find(c => c.hex === garmentColor)?.name}</p>
               </div>
 
               {/* Placement, Scale & Blending */}
-              <div className="bg-[#111] p-5 rounded-xl border border-white/5 space-y-6 shadow-inner">
+              <div className="bg-surface p-5 rounded-xl border border-foreground/5 space-y-6 shadow-inner">
                 <div>
-                  <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase mb-3 block">3. Layout & Blending</label>
+                  <label className="text-xs font-mono tracking-widest text-accent-ink uppercase mb-3 block">3. Layout & Blending</label>
                   <div className="grid grid-cols-2 gap-2 mb-6">
                     {Object.keys(placementStyles).map((pos) => (
                       <button
                         key={pos}
                         onClick={() => setPlacement(pos)}
-                        className={`py-3 px-2 text-xs font-mono uppercase transition-all border ${placement === pos ? 'border-[#f0c808] text-[#f0c808] bg-[#f0c808]/10' : 'border-white/10 text-gray-400 hover:border-white/30'}`}
+                        className={`py-3 px-2 text-xs font-mono uppercase transition-all border ${placement === pos ? 'border-accent-ink text-accent-ink bg-accent/10' : 'border-foreground/10 text-ink-400 hover:border-foreground/30'}`}
                       >
                         {pos}
                       </button>
                     ))}
                     <button
                       onClick={() => setPlacement("Custom")}
-                      className={`py-3 px-2 text-xs font-mono uppercase transition-all border col-span-2 flex items-center justify-center gap-2 ${placement === "Custom" ? 'border-[#f0c808] text-[#f0c808] bg-[#f0c808]/10 shadow-[0_0_10px_rgba(240,200,8,0.2)]' : 'border-[#f0c808]/40 text-[#f0c808]/80 hover:border-[#f0c808] hover:text-[#f0c808]'}`}
+                      className={`py-3 px-2 text-xs font-mono uppercase transition-all border col-span-2 flex items-center justify-center gap-2 ${placement === "Custom" ? 'border-accent-ink text-accent-ink bg-accent/10 shadow-[0_0_10px_rgba(240,200,8,0.2)]' : 'border-accent-ink/40 text-accent-ink/80 hover:border-accent-ink hover:text-accent-ink'}`}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" /></svg>
                       Freeform Editor (Drag & Resize)
@@ -267,40 +269,40 @@ export default function StudioPage() {
                 {/* Scale Slider */}
                 <div>
                   <div className="flex justify-between items-center mb-3">
-                    <label className="text-xs font-mono tracking-widest text-gray-400 uppercase">Graphic Scale</label>
-                    <span className="text-xs font-mono text-gray-400">{placement === "Custom" ? "Managed in Editor" : `${graphicScale}%`}</span>
+                    <label className="text-xs font-mono tracking-widest text-ink-400 uppercase">Graphic Scale</label>
+                    <span className="text-xs font-mono text-ink-400">{placement === "Custom" ? "Managed in Editor" : `${graphicScale}%`}</span>
                   </div>
                   <input 
                     type="range" min="50" max="150" 
                     value={graphicScale} onChange={(e) => setGraphicScale(Number(e.target.value))}
                     disabled={placement === "Custom"}
-                    className={`w-full h-1 rounded-lg appearance-none transition-opacity duration-300 ${placement === "Custom" ? "bg-gray-800/30 cursor-not-allowed opacity-50" : "bg-gray-800 cursor-pointer accent-[#f0c808]"}`}
+                    className={`w-full h-1 rounded-lg appearance-none transition-opacity duration-300 ${placement === "Custom" ? "bg-ink-800/30 cursor-not-allowed opacity-50" : "bg-ink-800 cursor-pointer accent-[#f0c808]"}`}
                   />
                 </div>
 
                 {/* Transparency / Blend Slider */}
                 <div>
                   <div className="flex justify-between items-center mb-3 mt-4">
-                    <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase">Fabric Blend (Transparency)</label>
-                    <span className="text-xs font-mono text-gray-400">{graphicOpacity}%</span>
+                    <label className="text-xs font-mono tracking-widest text-accent-ink uppercase">Fabric Blend (Transparency)</label>
+                    <span className="text-xs font-mono text-ink-400">{graphicOpacity}%</span>
                   </div>
                   <input 
                     type="range" min="30" max="100" 
                     value={graphicOpacity} onChange={(e) => setGraphicOpacity(Number(e.target.value))}
-                    className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#f0c808]"
+                    className="w-full h-1 bg-ink-800 rounded-lg appearance-none cursor-pointer accent-[#f0c808]"
                   />
                 </div>
               </div>
 
               {/* Sizing */}
               <div>
-                <label className="text-xs font-mono tracking-widest text-[#f0c808] uppercase mb-3 block">4. Select Size</label>
+                <label className="text-xs font-mono tracking-widest text-accent-ink uppercase mb-3 block">4. Select Size</label>
                 <div className="flex gap-2">
                   {['S', 'M', 'L', 'XL', 'XXL'].map((s) => (
                     <button
                       key={s}
                       onClick={() => setSize(s)}
-                      className={`flex-1 py-4 font-mono text-sm font-bold border transition-all ${size === s ? 'border-[#f0c808] text-[#f0c808] bg-[#f0c808]/10' : 'border-gray-700 text-gray-500 hover:text-white'}`}
+                      className={`flex-1 py-4 font-mono text-sm font-bold border transition-all ${size === s ? 'border-accent-ink text-accent-ink bg-accent/10' : 'border-ink-700 text-ink-500 hover:text-foreground'}`}
                     >
                       {s}
                     </button>
@@ -309,7 +311,7 @@ export default function StudioPage() {
               </div>
 
               {/* Checkout Block */}
-              <div className="bg-[#f0c808] text-black p-6 rounded-xl mt-4 flex items-center justify-between hover:bg-white transition-colors cursor-pointer shadow-[0_0_30px_rgba(240,200,8,0.2)]">
+              <div className="bg-accent text-black p-6 rounded-xl mt-4 flex items-center justify-between hover:bg-foreground hover:text-void transition-colors cursor-pointer shadow-[0_0_30px_rgba(240,200,8,0.2)]">
                 <div>
                   <p className="text-2xl font-black font-mono">₹2,499</p>
                   <p className="text-xs font-bold font-mono tracking-widest mt-1">1-OF-1 CUSTOM PIECE</p>
@@ -328,17 +330,17 @@ export default function StudioPage() {
           {/* ----- STEP 1: GENERATING PREVIEW ----- */}
           {step === 1 && (
             <div className="flex flex-col items-center w-full animate-fade-in">
-              <div className="w-full max-w-[550px] aspect-square border border-white/10 relative bg-[#111] flex justify-center items-center shadow-2xl rounded-2xl overflow-hidden">
+              <div className="w-full max-w-[550px] aspect-square border border-foreground/10 relative bg-surface flex justify-center items-center shadow-2xl rounded-2xl overflow-hidden">
                 {!isGenerating ? (
-                  <div className="text-center opacity-30 font-mono text-xs tracking-widest text-white">
+                  <div className="text-center opacity-30 font-mono text-xs tracking-widest text-foreground">
                     <p>AWAITING INPUT</p>
                   </div>
                 ) : (
                   <div className="text-center font-mono flex flex-col items-center z-30">
-                    <svg className="w-12 h-12 text-[#f0c808] animate-spin mb-4" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-12 h-12 text-accent-ink animate-spin mb-4" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M50 10 A40 40 0 1 1 10 50" strokeLinecap="round" />
                     </svg>
-                    <p className="text-[#f0c808] animate-pulse text-xs tracking-widest">PROCESSING TENSORS...</p>
+                    <p className="text-accent-ink animate-pulse text-xs tracking-widest">PROCESSING TENSORS...</p>
                   </div>
                 )}
               </div>
@@ -347,8 +349,8 @@ export default function StudioPage() {
 
           {/* ----- STEP 2: REACT CROP EDITOR ----- */}
           {step === 2 && generatedImage && (
-             <div className="w-full max-w-[550px] bg-[#111] p-6 rounded-2xl border border-white/10 shadow-2xl animate-fade-in flex flex-col items-center">
-               <p className="text-gray-500 font-mono text-xs mb-4 uppercase tracking-widest">Interactive Crop Tool Active</p>
+             <div className="w-full max-w-[550px] bg-surface p-6 rounded-2xl border border-foreground/10 shadow-2xl animate-fade-in flex flex-col items-center">
+               <p className="text-ink-500 font-mono text-xs mb-4 uppercase tracking-widest">Interactive Crop Tool Active</p>
                <ReactCrop crop={crop} onChange={c => setCrop(c)} onComplete={c => setCompletedCrop(c)} className="max-h-[60vh]">
                  <img ref={imgRef} src={generatedImage} alt="Crop preview" crossOrigin="anonymous" className="max-w-full object-contain" />
                </ReactCrop>
@@ -357,11 +359,11 @@ export default function StudioPage() {
 
           {/* ----- STEP 3: REALISTIC MOCKUP PREVIEW ----- */}
           {step === 3 && croppedImage && (
-            <div className="w-full max-w-[600px] aspect-[4/5] relative rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex justify-center items-center bg-[#0a0a0a] animate-fade-in border border-white/5">
+            <div className="w-full max-w-[600px] aspect-[4/5] relative rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex justify-center items-center bg-background animate-fade-in border border-foreground/5">
               
               {/* Layer 0: Animated Studio Background Orbs */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                <div className="absolute top-[5%] left-[5%] w-[350px] h-[350px] bg-[#f0c808] opacity-[0.15] rounded-full filter blur-[90px] animate-blob"></div>
+                <div className="absolute top-[5%] left-[5%] w-[350px] h-[350px] bg-accent opacity-[0.15] rounded-full filter blur-[90px] animate-blob"></div>
                 <div className="absolute bottom-[5%] right-[5%] w-[350px] h-[350px] bg-[#9381ff] opacity-[0.15] rounded-full filter blur-[90px] animate-blob animation-delay-2000"></div>
                 <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] bg-[#00f0ff] opacity-[0.1] rounded-full filter blur-[90px] animate-blob animation-delay-4000"></div>
               </div>
@@ -421,7 +423,7 @@ export default function StudioPage() {
                       default={{ x: 120, y: 150, width: 250, height: 250 }}
                       bounds="parent"
                       lockAspectRatio={true}
-                      className="group border-2 border-transparent hover:border-[#f0c808]/50 active:border-dashed active:border-[#f0c808] transition-colors cursor-move"
+                      className="group border-2 border-transparent hover:border-accent-ink/50 active:border-dashed active:border-accent-ink transition-colors cursor-move"
                     >
                       <img 
                         src={croppedImage} 
@@ -435,7 +437,7 @@ export default function StudioPage() {
                         draggable={false}
                       />
                       
-                      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-black/80 text-[#f0c808] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none font-mono tracking-widest border border-white/10">
+                      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-void/80 text-accent-ink text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none font-mono tracking-widest border border-foreground/10">
                         DRAG TO MOVE • CORNERS TO RESIZE
                       </div>
                     </Rnd>
@@ -444,7 +446,7 @@ export default function StudioPage() {
               </div>
 
               {/* Studio Lighting Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/10 pointer-events-none z-40 mix-blend-overlay"></div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-void/40 via-transparent to-foreground/10 pointer-events-none z-40 mix-blend-overlay"></div>
             </div>
           )}
 

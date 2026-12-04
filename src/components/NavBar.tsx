@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Menu, X, ShoppingCart, User, Search, Wand2, Info, Heart, Sun, Moon } from 'lucide-react'; // <-- ADDED SUN & MOON
+import { Menu, X, ShoppingCart, User, Search, Wand2, Info, Heart } from 'lucide-react';
 import { useScrollSpy } from '../hooks/useScrollSpy';
-import { useTheme } from "next-themes"; // <-- NEW IMPORT
+import ThemeToggle from "./ThemeToggle";
 
 import { useCart, useWishlist, useFilters } from '../lib/store'; 
 import { createClient } from '../utils/supabase/client';
@@ -23,8 +23,6 @@ export default function Navbar() {
   const activeSection = useScrollSpy(['hero', 'shop']); 
   const itemCount = items.reduce((acc: number, item: any) => acc + item.quantity, 0);
   const { wishlistIds } = useWishlist();
-  
-  const { theme, setTheme } = useTheme(); // <-- THEME HOOK
 
   useEffect(() => {
     setMounted(true);
@@ -70,32 +68,32 @@ export default function Navbar() {
 
   return (
     // UPDATED: Dynamic background and borders based on theme
-    <nav className="fixed top-0 w-full z-50 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-black/10 dark:border-white/10 transition-colors duration-500">
+    <nav className="fixed top-0 w-full z-50 bg-void/90 backdrop-blur-md border-b border-foreground/10 transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
           
           <div className="flex-shrink-0 flex items-center">
             <Link href="/">
-              <img src="/logo.png" alt="Wear Whatever Logo" className="h-8 md:h-10 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity dark:invert-0 invert" />
+              <img src="/logo.webp" width={600} height={170} alt="Wear Whatever Logo" className="h-7 sm:h-8 md:h-10 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity" />
             </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-8 ml-10 flex-1">
-            <Link href="/#hero" onClick={(e) => handleNavClick(e, 'hero')} className={`text-sm font-mono tracking-widest font-bold transition-colors ${activeSection === 'hero' ? 'text-[#f0c808]' : 'text-black dark:text-white hover:text-[#f0c808] dark:hover:text-[#f0c808]'}`}>
+            <Link href="/#hero" onClick={(e) => handleNavClick(e, 'hero')} className={`text-sm font-mono tracking-widest font-bold transition-colors ${activeSection === 'hero' ? 'text-accent-ink' : 'text-foreground hover:text-accent-ink'}`}>
               HOME
             </Link>
-            <Link href="/#shop" onClick={(e) => handleNavClick(e, 'shop')} className={`text-sm font-mono tracking-widest font-bold transition-colors ${activeSection === 'shop' ? 'text-[#f0c808]' : 'text-black dark:text-white hover:text-[#f0c808] dark:hover:text-[#f0c808]'}`}>
+            <Link href="/#shop" onClick={(e) => handleNavClick(e, 'shop')} className={`text-sm font-mono tracking-widest font-bold transition-colors ${activeSection === 'shop' ? 'text-accent-ink' : 'text-foreground hover:text-accent-ink'}`}>
               SHOP
             </Link>
-            <Link href="/studio" className="flex items-center gap-2 text-sm font-mono tracking-widest font-bold text-black dark:text-white hover:text-[#9381ff] dark:hover:text-[#9381ff] transition-colors">
+            <Link href="/studio" className="flex items-center gap-2 text-sm font-mono tracking-widest font-bold text-foreground hover:text-studio transition-colors">
               <Wand2 size={16} /> STUDIO
             </Link>
-            <Link href="/about" className="text-sm font-mono tracking-widest font-bold text-black dark:text-white hover:text-[#f0c808] dark:hover:text-[#f0c808] transition-colors">
+            <Link href="/about" className="text-sm font-mono tracking-widest font-bold text-foreground hover:text-accent-ink transition-colors">
               ABOUT
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center space-x-6 text-black dark:text-white justify-end">
+          <div className="hidden md:flex items-center space-x-6 text-foreground justify-end">
             
             <div className="relative flex items-center">
               {isSearchOpen && (
@@ -106,43 +104,35 @@ export default function Navbar() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search drops..." 
                     autoFocus
-                    className="bg-zinc-100 dark:bg-zinc-900 border border-[#f0c808]/50 text-black dark:text-white text-xs font-mono px-3 py-1.5 rounded-none focus:outline-none focus:border-[#f0c808] w-48 transition-all"
+                    className="bg-ink-900 border border-accent-ink/50 text-foreground text-xs font-mono px-3 py-1.5 rounded-none focus:outline-none focus:border-accent-ink w-48 transition-all"
                   />
                 </form>
               )}
-              <button onClick={() => setIsSearchOpen(!isSearchOpen)} className="hover:text-[#f0c808] transition-colors z-10" title="Search">
+              <button onClick={() => setIsSearchOpen(!isSearchOpen)} className="hover:text-accent-ink transition-colors z-10" title="Search">
                  <Search size={20} />
               </button>
             </div>
 
-            {/* THEME TOGGLE BUTTON */}
-            {mounted && (
-              <button 
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")} 
-                className="hover:text-[#f0c808] transition-colors"
-                title="Toggle Theme"
-              >
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-            )}
+            {/* THEME TOGGLE */}
+            <ThemeToggle />
 
-            <Link href={user ? "/account" : "/login"} className={`transition-colors ${user ? 'text-green-600 dark:text-green-400 hover:text-green-500' : 'hover:text-[#f0c808]'}`} title="Account">
+            <Link href={user ? "/account" : "/login"} className={`transition-colors ${user ? 'text-green-600 dark:text-green-400 hover:text-green-500' : 'hover:text-accent-ink'}`} title="Account">
                <User size={20} />
             </Link>
 
             <Link href="/wishlist" className="relative group">
-              <Heart className="w-5 h-5 text-black dark:text-white hover:text-[#f0c808] transition-colors" />
+              <Heart className="w-5 h-5 text-foreground hover:text-accent-ink transition-colors" />
               {wishlistIds.length > 0 && (
-                <span className="absolute -top-2 -right-2 bg-[#f0c808] text-black text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full shadow-[0_0_10px_rgba(240,200,8,0.3)]">
+                <span className="absolute -top-2 -right-2 bg-accent text-black text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full shadow-[0_0_10px_rgba(240,200,8,0.3)]">
                   {wishlistIds.length}
                 </span>
               )}
             </Link>
 
-            <button onClick={openCart} className="hover:text-[#f0c808] transition-colors relative" title="Cart">
+            <button onClick={openCart} className="hover:text-accent-ink transition-colors relative" title="Cart">
                <ShoppingCart size={20} />
                {mounted && itemCount > 0 && (
-                 <span className="absolute -top-2 -right-2 bg-[#f0c808] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                 <span className="absolute -top-2 -right-2 bg-accent text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                    {itemCount}
                  </span>
                )}
@@ -150,24 +140,20 @@ export default function Navbar() {
           </div>
 
           {/* MOBILE NAV ICONS */}
-          <div className="md:hidden flex items-center justify-end gap-5 text-black dark:text-white">
-            {mounted && (
-              <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="hover:text-[#f0c808]">
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-            )}
-            <Link href="/wishlist" className="hover:text-[#f0c808]">
+          <div className="md:hidden flex items-center justify-end gap-3 sm:gap-5 text-foreground">
+            <ThemeToggle />
+            <Link href="/wishlist" className="hover:text-accent-ink">
               <Heart size={20} />
             </Link>
-            <button onClick={openCart} className="hover:text-[#f0c808] relative">
+            <button onClick={openCart} className="hover:text-accent-ink relative">
                <ShoppingCart size={20} />
                {mounted && itemCount > 0 && (
-                 <span className="absolute -top-2 -right-2 bg-[#f0c808] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                 <span className="absolute -top-2 -right-2 bg-accent text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                    {itemCount}
                  </span>
                )}
             </button>
-            <button onClick={() => setIsOpen(!isOpen)} className="text-[#f0c808]">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-accent-ink">
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -175,7 +161,7 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-white dark:bg-[#0a0a0a] border-b border-[#f0c808]/20 px-4 pt-2 pb-6 space-y-4 shadow-2xl absolute w-full left-0 top-[100%] transition-colors duration-500">
+        <div className="md:hidden bg-background border-b border-accent-ink/20 px-4 pt-2 pb-6 space-y-4 shadow-2xl absolute w-full left-0 top-[100%] transition-colors duration-500">
           
           <form onSubmit={handleSearch} className="flex w-full mt-4">
             <input 
@@ -183,24 +169,24 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search..." 
-              className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-black dark:text-white text-sm font-mono px-4 py-2 w-full focus:outline-none focus:border-[#f0c808]"
+              className="bg-ink-900 border border-ink-700 text-foreground text-sm font-mono px-4 py-2 w-full focus:outline-none focus:border-accent-ink"
             />
-            <button type="submit" className="bg-[#f0c808] text-black px-4 font-bold"><Search size={18} /></button>
+            <button type="submit" className="bg-accent text-black px-4 font-bold"><Search size={18} /></button>
           </form>
 
           <div className="flex flex-col space-y-5 mt-4">
-            <Link href="/#hero" onClick={(e) => handleNavClick(e, 'hero')} className={`font-mono uppercase text-sm font-bold tracking-widest ${activeSection === 'hero' ? 'text-[#f0c808]' : 'text-black dark:text-white'}`}>HOME</Link>
-            <Link href="/#shop" onClick={(e) => handleNavClick(e, 'shop')} className={`font-mono uppercase text-sm font-bold tracking-widest ${activeSection === 'shop' ? 'text-[#f0c808]' : 'text-black dark:text-white'}`}>SHOP</Link>
-            <Link href="/studio" onClick={() => setIsOpen(false)} className="text-[#9381ff] font-mono uppercase text-sm font-bold tracking-widest flex items-center gap-3">
+            <Link href="/#hero" onClick={(e) => handleNavClick(e, 'hero')} className={`font-mono uppercase text-sm font-bold tracking-widest ${activeSection === 'hero' ? 'text-accent-ink' : 'text-foreground'}`}>HOME</Link>
+            <Link href="/#shop" onClick={(e) => handleNavClick(e, 'shop')} className={`font-mono uppercase text-sm font-bold tracking-widest ${activeSection === 'shop' ? 'text-accent-ink' : 'text-foreground'}`}>SHOP</Link>
+            <Link href="/studio" onClick={() => setIsOpen(false)} className="text-studio font-mono uppercase text-sm font-bold tracking-widest flex items-center gap-3">
               <Wand2 size={18}/> AI STUDIO
             </Link>
-            <Link href="/about" onClick={() => setIsOpen(false)} className="text-black dark:text-white hover:text-[#f0c808] font-mono uppercase text-sm font-bold flex items-center gap-3">
+            <Link href="/about" onClick={() => setIsOpen(false)} className="text-foreground hover:text-accent-ink font-mono uppercase text-sm font-bold flex items-center gap-3">
               <Info size={18}/> ABOUT US
             </Link>
             
-            <hr className="border-black/10 dark:border-white/10 my-2" />
+            <hr className="border-foreground/10 my-2" />
             
-            <Link href={user ? "/account" : "/login"} onClick={() => setIsOpen(false)} className={`font-mono uppercase text-sm font-bold flex items-center gap-3 ${user ? 'text-green-600 dark:text-green-400' : 'text-black dark:text-white hover:text-[#f0c808]'}`}>
+            <Link href={user ? "/account" : "/login"} onClick={() => setIsOpen(false)} className={`font-mono uppercase text-sm font-bold flex items-center gap-3 ${user ? 'text-green-600 dark:text-green-400' : 'text-foreground hover:text-accent-ink'}`}>
               <User size={18}/> {user ? "MY ACCOUNT" : "LOGIN"}
             </Link>
           </div>

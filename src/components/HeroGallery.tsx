@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 const galleryData = [
   // 0: Supreme Edition (Red/Black/Streetwear)
   [
-    'https://images.pexels.com/photos/11931375/pexels-photo-11931375.jpeg',
+    'https://images.pexels.com/photos/11931375/pexels-photo-11931375.jpeg?auto=compress&w=1260&h=750&dpr=2',
     'https://images.pexels.com/photos/8851061/pexels-photo-8851061.png?auto=compress&w=1260&h=750&dpr=2',
     'https://images.pexels.com/photos/14666449/pexels-photo-14666449.jpeg?auto=compress&w=1260&h=750&dpr=2',
     'https://images.pexels.com/photos/14666367/pexels-photo-14666367.jpeg?auto=compress&w=1260&h=750&dpr=2',
@@ -134,9 +134,32 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
   const wrapperRef = useRef<HTMLDivElement>(null);
   
   const [isMounted, setIsMounted] = useState(false);
+  // Random particle layout, created once (only rendered after mount, so no hydration mismatch)
+  const [particles] = useState(() =>
+    Array.from({ length: 20 }, () => ({
+      duration: Math.random() * 6 + 4,
+      delay: Math.random() * 3,
+      w: Math.random() * 4 + 2,
+      h: Math.random() * 4 + 2,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      z: -Math.random() * 500,
+    }))
+  );
 
   useEffect(() => {
     setIsMounted(true);
+  }, []);
+
+  // Pause decorative CSS animations while the gallery is off-screen
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => {
+      wrapper.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    io.observe(wrapper);
+    return () => io.disconnect();
   }, []);
   
   const light = studioLighting[activeIndex] || studioLighting[2];
@@ -198,7 +221,7 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
   const activeImages = galleryData[activeIndex] || galleryData[0];
 
   return (
-    <div ref={wrapperRef} className="relative w-full h-[100vh] overflow-hidden flex items-center bg-[#020202] z-[40]" style={{ perspective: "2000px" }}>
+    <div ref={wrapperRef} className="dark relative w-full h-[100vh] overflow-hidden flex items-center bg-void text-foreground z-[40]" style={{ perspective: "2000px" }}>
       
       {/* ========================================================= */}
       {/* 🎬 DYNAMIC STUDIO BACKGROUND ELEMENTS                       */}
@@ -263,29 +286,21 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
           />
         </div>
 
-        {/* FLOATING AMBIENT PARTICLES */}
-        {isMounted && [...Array(20)].map((_, i) => (
-          <motion.div
+        {/* FLOATING AMBIENT PARTICLES (CSS keyframes: GPU-composited, paused when off-screen) */}
+        {isMounted && particles.map((p, i) => (
+          <div
             key={`dust-${i}`}
-            animate={{ 
-              y: [0, -150, 0],
-              opacity: [0.1, 0.5, 0.1],
-            }}
-            transition={{ 
-              duration: Math.random() * 6 + 4, 
-              repeat: Infinity, 
-              ease: "easeInOut",
-              delay: Math.random() * 3 
-            }}
-            className="absolute rounded-full pointer-events-none mix-blend-screen"
+            className="hero-dust absolute rounded-full pointer-events-none mix-blend-screen"
             style={{
-              width: Math.random() * 4 + 2 + 'px',
-              height: Math.random() * 4 + 2 + 'px',
+              width: p.w + 'px',
+              height: p.h + 'px',
               backgroundColor: i % 3 === 0 ? "white" : "transparent",
               boxShadow: i % 3 !== 0 ? `0 0 10px 2px #f0c808` : "none",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              transform: `translateZ(${-Math.random() * 500}px)`, 
+              left: `${p.left}%`,
+              top: `${p.top}%`,
+              ["--dust-z" as string]: `${p.z}px`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
             }}
           />
         ))}
@@ -322,8 +337,8 @@ export default function HeroGallery({ activeIndex, setActiveIndex }: { activeInd
                 className="card-inner w-full h-full relative"
                 style={{ transform: `scale(0.85) translateY(40px) rotate(${idx % 2 === 0 ? 12 : -12}deg)` }}
               >
-                <div className="absolute inset-0 bg-zinc-900 border-2 border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden flex items-center justify-center">
-                  <img src={img} alt={`Lookbook ${idx}`} className="object-cover w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-ink-900 border-2 border-foreground/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden flex items-center justify-center">
+                  <img src={img} alt={`Lookbook ${idx}`} loading="lazy" decoding="async" className="object-cover w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
               </div>
             </motion.div>

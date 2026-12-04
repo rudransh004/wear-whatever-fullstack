@@ -2,14 +2,25 @@
 
 import { prisma } from "../../../lib/prisma";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "../../../lib/admin-auth";
 
 export async function createCoupon(formData: FormData): Promise<void> {
-  const code = formData.get("code") as string;
-  const discountType = formData.get("discountType") as string;
-  const discountValue = parseFloat(formData.get("discountValue") as string);
-  const minCartValue = parseFloat(formData.get("minCartValue") as string);
+  await requireAdmin();
+  const code = String(formData.get("code") ?? "").trim().toUpperCase();
+  const discountType = String(formData.get("discountType") ?? "");
+  // Coupon money/percent columns are Int: accept whole numbers only (12.5 used to fail silently)
+  const discountValue = Number(formData.get("discountValue"));
+  const minCartRaw = formData.get("minCartValue");
+  const minCartValue = minCartRaw === null || minCartRaw === "" ? 0 : Number(minCartRaw);
 
-  if (!code || !discountType || isNaN(discountValue)) {
+  const valid =
+    /^[A-Z0-9_-]{1,32}$/.test(code) &&
+    (discountType === "PERCENTAGE" || discountType === "FLAT") &&
+    Number.isInteger(discountValue) && discountValue >= 1 &&
+    (discountType !== "PERCENTAGE" || discountValue <= 100) &&
+    Number.isInteger(minCartValue) && minCartValue >= 0;
+
+  if (!valid) {
     console.error("Promo Engine: Invalid data provided.");
     return;
   }
@@ -17,10 +28,10 @@ export async function createCoupon(formData: FormData): Promise<void> {
   try {
     await prisma.coupon.create({
       data: {
-        code: code.toUpperCase().trim(),
+        code,
         discountType,
         discountValue,
-        minCartValue: isNaN(minCartValue) ? 0 : minCartValue,
+        minCartValue,
       }
     });
     
@@ -32,6 +43,7 @@ export async function createCoupon(formData: FormData): Promise<void> {
 }
 
 export async function deleteCoupon(id: string): Promise<void> {
+  await requireAdmin();
   try {
     await prisma.coupon.delete({ where: { id } });
     revalidatePath("/admin/coupons");
@@ -41,6 +53,7 @@ export async function deleteCoupon(id: string): Promise<void> {
 }
 
 export async function toggleCouponStatus(id: string, currentStatus: boolean): Promise<void> {
+  await requireAdmin();
   try {
     await prisma.coupon.update({
       where: { id },

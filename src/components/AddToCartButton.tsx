@@ -28,10 +28,10 @@ export default function AddToCartButton({ product }: { product: any }) {
     <button 
       onClick={handleAdd}
       disabled={isAdding}
-      className="group relative w-full flex justify-center py-5 bg-[#f0c808] text-black font-mono text-sm md:text-base font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:-translate-y-1 shadow-[0_0_20px_rgba(240,200,8,0.15)] hover:shadow-[0_0_40px_rgba(240,200,8,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
+      className="group relative w-full flex justify-center py-5 bg-accent text-black font-mono text-sm md:text-base font-black uppercase tracking-[0.2em] overflow-hidden transition-all hover:-translate-y-1 shadow-[0_0_20px_rgba(240,200,8,0.15)] hover:shadow-[0_0_40px_rgba(240,200,8,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {/* Background slide effect */}
-      <div className="absolute inset-0 h-full w-0 bg-white transition-all duration-300 ease-out group-hover:w-full z-0"></div>
+      <div className="absolute inset-0 h-full w-0 bg-foreground transition-all duration-300 ease-out group-hover:w-full z-0"></div>
       
       {/* Button Text */}
       <span className="relative z-10 flex items-center gap-3">

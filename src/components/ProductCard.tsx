@@ -55,7 +55,7 @@ export default function ProductCard({ product }: ProductProps) {
 
   return (
     <div 
-      className="group flex flex-col h-full bg-[#0a0a0a] border border-white/10 hover:border-[#f0c808]/50 transition-colors duration-500 relative"
+      className="group flex flex-col h-full bg-background border border-foreground/10 hover:border-accent-ink/50 transition-colors duration-500 relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -64,7 +64,7 @@ export default function ProductCard({ product }: ProductProps) {
     >
       
       {/* 1. INTERACTIVE IMAGE CAROUSEL */}
-      <Link href={`/product/${product.id}`} className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-900 block cursor-crosshair">
+      <Link href={`/product/${product.id}`} className="relative aspect-[4/5] w-full overflow-hidden bg-ink-900 block cursor-crosshair">
         
         {images.map((img, idx) => (
           <div
@@ -75,10 +75,10 @@ export default function ProductCard({ product }: ProductProps) {
               src={img}
               alt={`${product.name} - View ${idx + 1}`}
               fill
-              sizes="(max-width: 768px) 100vw, 33vw"
+              // Grid is 1 / 2 / 4 columns (sm:grid-cols-2 lg:grid-cols-4). Lazy-loaded: the shop is below the fold.
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
               className="object-cover object-center"
               quality={75}
-              priority={idx === currentImageIdx}
             />
           </div>
         ))}
@@ -91,13 +91,13 @@ export default function ProductCard({ product }: ProductProps) {
           <div className={`absolute inset-0 flex items-center justify-between px-2 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
             <button 
               onClick={prevImage}
-              className="w-8 h-8 flex items-center justify-center bg-black/40 backdrop-blur-md text-white rounded-full hover:bg-[#f0c808] hover:text-black transition-all"
+              className="w-8 h-8 flex items-center justify-center bg-void/40 backdrop-blur-md text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
             >
               <ChevronLeft size={18} />
             </button>
             <button 
               onClick={nextImage}
-              className="w-8 h-8 flex items-center justify-center bg-black/40 backdrop-blur-md text-white rounded-full hover:bg-[#f0c808] hover:text-black transition-all"
+              className="w-8 h-8 flex items-center justify-center bg-void/40 backdrop-blur-md text-foreground rounded-full hover:bg-accent hover:text-black transition-all"
             >
               <ChevronRight size={18} />
             </button>
@@ -109,7 +109,7 @@ export default function ProductCard({ product }: ProductProps) {
             {images.map((_, idx) => (
               <div 
                 key={idx} 
-                className={`h-1 transition-all duration-300 ${idx === currentImageIdx ? 'w-4 bg-[#f0c808]' : 'w-1.5 bg-white/40'}`} 
+                className={`h-1 transition-all duration-300 ${idx === currentImageIdx ? 'w-4 bg-accent' : 'w-1.5 bg-foreground/40'}`} 
               />
             ))}
           </div>
@@ -121,23 +121,23 @@ export default function ProductCard({ product }: ProductProps) {
         <div>
           <div className="flex justify-between items-start mb-3">
             <div className="flex-1 pr-4">
-              <p className="text-[10px] font-mono text-[#f0c808] uppercase tracking-widest mb-1.5 flex items-center gap-2">
-                <span className="w-1 h-1 bg-[#f0c808] rounded-full inline-block"></span>
+              <p className="text-[10px] font-mono text-accent-ink uppercase tracking-widest mb-1.5 flex items-center gap-2">
+                <span className="w-1 h-1 bg-accent rounded-full inline-block"></span>
                 {product.category}
               </p>
               <Link href={`/product/${product.id}`}>
-                <h3 className="text-xl md:text-2xl font-black text-white group-hover:text-[#f0c808] transition-colors uppercase tracking-tighter leading-none">
+                <h3 className="text-xl md:text-2xl font-black text-foreground group-hover:text-accent-ink transition-colors uppercase tracking-tighter leading-none">
                   {product.name}
                 </h3>
               </Link>
             </div>
             <div className="flex flex-col items-end">
-              <span className="text-xs font-mono text-zinc-500 line-through">₹{product.price + 500}</span>
-              <span className="text-lg font-mono text-white font-bold">₹{product.price}</span>
+              <span className="text-xs font-mono text-ink-500 line-through">₹{product.price + 500}</span>
+              <span className="text-lg font-mono text-foreground font-bold">₹{product.price}</span>
             </div>
           </div>
           
-          <p className="text-xs text-zinc-400 line-clamp-2 mb-6 font-mono leading-relaxed">
+          <p className="text-xs text-ink-400 line-clamp-2 mb-6 font-mono leading-relaxed">
             {product.description}
           </p>
         </div>
@@ -145,12 +145,12 @@ export default function ProductCard({ product }: ProductProps) {
         {/* 3. BRUTALIST REVEAL SIZE SELECTOR */}
         <div className="relative mt-auto">
           {showQuickSize ? (
-            <div className="bg-zinc-950 border border-[#f0c808] p-3 animate-in fade-in duration-200">
+            <div className="bg-ink-950 border border-accent-ink p-3 animate-in fade-in duration-200">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-[10px] font-mono text-[#f0c808] uppercase tracking-widest font-bold">Select Size:</span>
+                <span className="text-[10px] font-mono text-accent-ink uppercase tracking-widest font-bold">Select Size:</span>
                 <button 
                   onClick={(e) => { e.preventDefault(); setShowQuickSize(false); }}
-                  className="text-zinc-500 hover:text-white"
+                  className="text-ink-500 hover:text-foreground"
                 >
                   <X size={14} />
                 </button>
@@ -160,7 +160,7 @@ export default function ProductCard({ product }: ProductProps) {
                   <button
                     key={sz}
                     onClick={(e) => handleSelectSizeAndAdd(sz, e)}
-                    className="py-1.5 bg-zinc-900 border border-white/20 hover:border-[#f0c808] hover:bg-[#f0c808] hover:text-black text-white text-xs font-mono font-bold transition-all"
+                    className="py-1.5 bg-ink-900 border border-foreground/20 hover:border-accent-ink hover:bg-accent hover:text-black text-foreground text-xs font-mono font-bold transition-all"
                   >
                     {sz}
                   </button>
@@ -173,10 +173,10 @@ export default function ProductCard({ product }: ProductProps) {
                 e.preventDefault();
                 setShowQuickSize(true);
               }}
-              className="relative w-full py-3.5 border border-white/20 bg-transparent text-white font-mono text-xs font-bold uppercase tracking-widest overflow-hidden transition-all group-hover:border-[#f0c808]"
+              className="relative w-full py-3.5 border border-foreground/20 bg-transparent text-foreground font-mono text-xs font-bold uppercase tracking-widest overflow-hidden transition-all group-hover:border-accent-ink"
             >
-              <span className="relative z-10 group-hover:text-black transition-colors duration-300">+ Quick Add (Select Size)</span>
-              <div className="absolute inset-0 h-full w-0 bg-[#f0c808] transition-all duration-300 ease-out group-hover:w-full z-0"></div>
+              <span className="relative z-10 group-hover:text-void transition-colors duration-300">+ Quick Add (Select Size)</span>
+              <div className="absolute inset-0 h-full w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full z-0"></div>
             </button>
           )}
         </div>

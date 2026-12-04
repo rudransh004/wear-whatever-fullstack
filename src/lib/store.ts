@@ -1,5 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { MAX_ITEM_QUANTITY, type CouponTerms } from './pricing';
+
+const keyOf = (item: { id: string; size: string; cartItemId?: string }) => item.cartItemId || `${item.id}-${item.size}`;
+
+/** Units of a product already in the cart in other sizes (the API limit is per product, all sizes). */
+const otherSizesQty = (items: CartItem[], productId: string, exceptKey: string) =>
+  items.filter((i) => i.id === productId && keyOf(i) !== exceptKey).reduce((n, i) => n + i.quantity, 0);
 
 // 1. Updated CartItem interface with size & composite key
 export interface CartItem {
@@ -22,8 +29,8 @@ interface CartStore {
   updateQuantity: (cartItemId: string, quantity: number) => void;
   updateSize: (cartItemId: string, newSize: string) => void;
   clearCart: () => void;
-  appliedCoupon: { code: string; type: string; value: number } | null;
-  setCoupon: (coupon: { code: string; type: string; value: number } | null) => void;
+  appliedCoupon: CouponTerms | null;
+  setCoupon: (coupon: CouponTerms | null) => void;
 }
 
 export const useCart = create<CartStore>()(
@@ -41,21 +48,26 @@ export const useCart = create<CartStore>()(
         const itemSize = newItem.size || 'M';
         const compositeId = `${newItem.id}-${itemSize}`;
         
-        const existingIndex = state.items.findIndex(
-          (item) => (item.cartItemId || `${item.id}-${item.size}`) === compositeId
-        );
+        const existingIndex = state.items.findIndex((item) => keyOf(item) === compositeId);
+        const room = MAX_ITEM_QUANTITY - otherSizesQty(state.items, newItem.id, compositeId);
 
         if (existingIndex > -1) {
-          const updatedItems = [...state.items];
-          updatedItems[existingIndex].quantity += newItem.quantity || 1;
+          // Copy instead of mutating the persisted item object
+          const updatedItems = state.items.map((item, i) =>
+            i === existingIndex
+              ? { ...item, quantity: Math.min(room, item.quantity + (newItem.quantity || 1)) }
+              : item
+          );
           return { isOpen: true, items: updatedItems };
         }
+
+        if (room <= 0) return { isOpen: true };
 
         const brandNewItem: CartItem = {
           ...newItem,
           size: itemSize,
           cartItemId: compositeId,
-          quantity: newItem.quantity || 1,
+          quantity: Math.min(room, newItem.quantity || 1),
         };
 
         return {
@@ -80,8 +92,8 @@ export const useCart = create<CartStore>()(
         }
         return {
           items: state.items.map((item) =>
-            (item.cartItemId || `${item.id}-${item.size}`) === cartItemId
-              ? { ...item, quantity }
+            keyOf(item) === cartItemId
+              ? { ...item, quantity: Math.max(1, Math.min(quantity, MAX_ITEM_QUANTITY - otherSizesQty(state.items, item.id, cartItemId))) }
               : item
           ),
         };
@@ -121,7 +133,12 @@ export const useCart = create<CartStore>()(
 
       clearCart: () => set({ items: [], appliedCoupon: null}),
     }),
-    { name: 'cart-storage' }
+    {
+      name: 'cart-storage',
+      // Persist the cart contents, not UI state: a persisted isOpen made the drawer pop open on
+      // every page load and caused a server/client hydration mismatch.
+      partialize: (state) => ({ items: state.items, appliedCoupon: state.appliedCoupon }),
+    }
   )
 );
 

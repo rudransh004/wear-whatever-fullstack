@@ -667,6 +667,8 @@ export const GridScan = ({
   }, [enableGyro, uiFaceActive]);
 
   useEffect(() => {
+    // Face models are only used for webcam tracking; don't download them otherwise.
+    if (!enableWebcam) return;
     let canceled = false;
     const load = async () => {
       try {
@@ -683,7 +685,7 @@ export const GridScan = ({
     return () => {
       canceled = true;
     };
-  }, [modelsPath]);
+  }, [modelsPath, enableWebcam]);
 
   useEffect(() => {
     let stop = false;

@@ -1,33 +1,102 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+/* DM Sans is loaded with next/font in layout.tsx (--font-dm-sans); no remote @import (blocked by the CSP). */
 @import 'react-image-crop/dist/ReactCrop.css';
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   THEME TOKENS
+   Dark is the default (class "dark" on <html>, set by next-themes).
+   Use these instead of raw black/white/zinc so both themes work:
+     foreground   main text          (dark: white     / light: near-black)
+     void         deepest surface    (dark: black     / light: white)
+     background   page background    (dark: #0a0a0a   / light: #fafafa)
+     surface      raised panels      (dark: #111      / light: #f1f1f1)
+     ink-50..950  neutral scale that flips (ink-900 = zinc-900 dark, zinc-100 light)
+     accent       brand yellow fill  (same in both)
+     accent-ink   yellow for text/borders (darker in light for contrast)
+     studio       AI Studio violet text
+   Keep literal text-black on yellow (accent) backgrounds.
+   ------------------------------------------------------------------ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --foreground: #0a0a0a;
+  --void: #ffffff;
+  --background: #fafafa;
+  --surface: #f1f1f1;
+  --ink-50: #09090b;
+  --ink-100: #18181b;
+  --ink-200: #27272a;
+  --ink-300: #3f3f46;
+  --ink-400: #52525b;
+  --ink-500: #71717a;
+  --ink-600: #85858e; /* darker than zinc-400 so dim captions stay readable on white */
+  --ink-700: #d4d4d8;
+  --ink-800: #e4e4e7;
+  --ink-900: #f4f4f5;
+  --ink-950: #fafafa;
+  --accent-ink: #8a6d00;
+  --studio: #5b45e0;
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb: #c4c4c8;
 }
 
-/* @custom-variant dark (&:is(.dark *)); */
+.dark {
+  color-scheme: dark;
+  --foreground: #ffffff;
+  --void: #000000;
+  --background: #0a0a0a;
+  --surface: #111111;
+  --ink-50: #fafafa;
+  --ink-100: #f4f4f5;
+  --ink-200: #e4e4e7;
+  --ink-300: #d4d4d8;
+  --ink-400: #a1a1aa;
+  --ink-500: #71717a;
+  --ink-600: #52525b;
+  --ink-700: #3f3f46;
+  --ink-800: #27272a;
+  --ink-900: #18181b;
+  --ink-950: #09090b;
+  --accent-ink: #f0c808;
+  --studio: #9381ff;
+  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #333333;
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-200: var(--ink-200);
+  --color-ink-300: var(--ink-300);
+  --color-ink-400: var(--ink-400);
+  --color-ink-500: var(--ink-500);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+  --color-accent: #f0c808;
+  --color-accent-strong: #d8b407;
+  --color-accent-ink: var(--accent-ink);
+  --color-studio: var(--studio);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Unlayered rules beat Tailwind utilities, so keep body styling in the base layer. */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    /* --font-sans is inlined by @theme (not emitted as a variable), so reference the next/font variables directly */
+    font-family: var(--font-dm-sans), var(--font-geist-sans), sans-serif;
+    overflow-x: hidden;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'DM Sans', var(--font-sans), sans-serif;
-  overflow-x: hidden;
 }
 
 /* Custom Scrollbar for a premium feel */
@@ -35,10 +104,10 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -68,4 +137,21 @@ body {
 
 .animate-marquee {
   animation: marquee 20s linear infinite;
+}
+
+/* HeroGallery floating dust: y 0 -> -150px -> 0, opacity .1 -> .5 -> .1, eased per segment.
+   Duration/delay/depth are set per particle inline. */
+@keyframes hero-dust {
+  0%, 100% { transform: translateZ(var(--dust-z, 0px)) translateY(0); opacity: 0.1; }
+  50% { transform: translateZ(var(--dust-z, 0px)) translateY(-150px); opacity: 0.5; }
+}
+.hero-dust {
+  animation-name: hero-dust;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+[data-offscreen] .hero-dust {
+  animation-play-state: paused;
 }

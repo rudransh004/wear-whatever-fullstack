@@ -28,7 +28,9 @@ export default async function proxy(request: NextRequest) {
   
   // Includes https://challenges.cloudflare.com to allow the CAPTCHA widget
   // Includes form-action 'self' https: to allow secure banking redirects
-  applySecurityHeaders(response, `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https:; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com; upgrade-insecure-requests`);
+  // Includes https://fonts.cdnfonts.com (styles + fonts only) for the "Newsflash BB" display font
+  // used on /about and /studio; DM Sans/Geist are self-hosted via next/font.
+  applySecurityHeaders(response, `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https:; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.cdnfonts.com; connect-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com; upgrade-insecure-requests`);
   
   return response;
 }

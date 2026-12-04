@@ -7,8 +7,11 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   
-  // By default, send them to the Account Vault after login
-  const next = searchParams.get('next') ?? '/account';
+  // By default, send them to the Account Vault after login.
+  // Only same-site paths are allowed: "/x" yes; "//evil.com", "/\evil.com", "@evil.com", ".evil.com" no
+  // (concatenated onto origin those would leave the site: an open redirect).
+  const requested = searchParams.get('next');
+  const next = requested && /^\/(?![/\\])/.test(requested) ? requested : '/account';
 
   if (code) {
     const supabase = await createClient();

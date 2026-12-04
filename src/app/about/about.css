@@ -1,5 +1,4 @@
 @import url("https://fonts.cdnfonts.com/css/newsflash-bb");
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,100..1000;1,100..1000&display=swap");
 
 .about-wrapper {
     --base-100: #8e9487;
@@ -10,7 +9,7 @@
     --base-600: #d6d6d6;
     
     background-color: var(--base-200);
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-dm-sans), sans-serif;
     overflow-x: hidden;
     color: #fff;
 }
@@ -152,7 +151,7 @@
 .about-wrapper .manifesto-highlight span { color: var(--base-400); font-style: italic; }
 .about-wrapper .manifesto-body { font-size: 1.15rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; margin-bottom: 2.5rem !important; }
 .about-wrapper .manifesto-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 1.5rem; }
-.about-wrapper .manifesto-footer strong { display: block; font-family: "DM Sans", sans-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin-bottom: 0.25rem; }
+.about-wrapper .manifesto-footer strong { display: block; font-family: var(--font-dm-sans), sans-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin-bottom: 0.25rem; }
 .about-wrapper .manifesto-footer span { font-family: var(--font-geist-mono), monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.7); }
 .about-wrapper .cross-icon { font-family: var(--font-geist-mono), monospace; font-size: 1.5rem; color: #fff; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .about-wrapper .manifesto-box:hover .cross-icon { transform: rotate(180deg) scale(1.2); color: var(--base-400); }
@@ -168,8 +167,8 @@
 .about-wrapper .footer-top { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 1rem; }
 .about-wrapper .footer-title { font-family: "Newsflash BB", sans-serif; font-size: clamp(3.5rem, 7vw, 7rem); line-height: 0.85; text-transform: uppercase; color: #000; margin: 0; }
 .about-wrapper .footer-form { display: flex; width: 100%; max-width: 500px; background: #fff; padding: 0.5rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-.about-wrapper .footer-form input { flex: 1; border: none; outline: none; padding: 0 1.5rem; font-family: "DM Sans", sans-serif; font-size: 1rem; background: transparent; color: #000; }
-.about-wrapper .footer-form button { background: #9381ff; color: #fff; border: none; padding: 1.2rem 2.5rem; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; font-family: "DM Sans", sans-serif; letter-spacing: 1px; transition: opacity 0.3s; }
+.about-wrapper .footer-form input { flex: 1; border: none; outline: none; padding: 0 1.5rem; font-family: var(--font-dm-sans), sans-serif; font-size: 1rem; background: transparent; color: #000; }
+.about-wrapper .footer-form button { background: #9381ff; color: #fff; border: none; padding: 1.2rem 2.5rem; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; font-family: var(--font-dm-sans), sans-serif; letter-spacing: 1px; transition: opacity 0.3s; }
 .about-wrapper .footer-form button:hover { opacity: 0.8; }
 .about-wrapper .spot-label { font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #000; margin-top: 2rem; }
 .about-wrapper .footer-banner { display: flex; width: 100%; border-top: 2px solid #000; border-bottom: 2px solid #000; }
